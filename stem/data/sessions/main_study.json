@@ -1,0 +1,219 @@
+{
+  "previous_interaction_id": "v1_ChdUeFVWYV9LckhwU2s2OTRQaHVMejZRVRIXUlc4V2E1YXRBOXpRZzhVUGhlem91QU0",
+  "history": [
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(A warm, bright smile lights up my face as I wave at you)*  \nVanakkam! Hello da/makkale! 😊 I'm **STEM**, your personal medical tutor and study buddy. \n\nWhether you're grinding through **MBBS** clinicals, mastering **BDS** dental anatomy & path, or conquering **BPT** biomechanics and neuro-rehab—nan irukken, ungalukku help panna! \n\nசொல்லுங்க, இன்னைக்கு என்ன படிக்கப் போறோம்? Anatomic pathways, clinical pharmacology, dental materials, or maybe a quick high-yield MCQ quiz? Let's make it super easy and fun! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Ippozhu enakku anatomi pathways solli kodu. anatomi pathways topic Anatominic pathways athu padipom niki anatomi pathways padipom",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Eyes light up with excitement as I lean forward)*  \nAh, super! Anatomy pathways-ah? Wow, perfect choice! \n\nAnatomy-la pathways (like ascending/descending tracts of the spinal cord, visual pathway, or cranial nerve pathways) romba important-ana topic. University exams-la essay questions-kum, viva-kum ithu pakka fixed questions!\n\nLet's start with one of the most famous and favorite university exam pathways: **The Dorsal Column-Medial Lemniscus (DCML) Pathway** (ithu thaan namakku touch, vibration, and conscious proprioception-a brain-ku kondu pogum!).\n\nLet's break it into a clean visual flow chart so you never forget it!\n\n---\n\n### 🧠 **DCML Pathway (Touch & Vibration Pathway) Flowchart**\n\n```mermaid\nflowchart TD\n    A[\"1. Peripheral Receptor (Muscle Spindles, Meissner, Pacinian)\"] -->|Primary Neuron (1st Order)| B[\"2. Dorsal Root Ganglion (Enters Spinal Cord)\"]\n    B -->|Ascends ipsilaterally in Fasciculus Gracilis or Cuneatus| C[\"3. Medulla Oblongata (Nucleus Gracilis / Cuneatus)\"]\n    C -->|Internal Arcuate Fibers decussate (Cross over!)| D[\"4. Medial Lemniscus (Contralateral side)\"]\n    D -->|Ascends through Brainstem| E[\"5. VPL Nucleus of Thalamus (3rd Order Neuron)\"]\n    E -->|Internal Capsule (Posterior Limb)| F[\"6. Primary Somatosensory Cortex (Postcentral Gyrus - Area 3, 1, 2)\"]\n```\n\n---\n\n### 🌟 **High-Yield Exam Pearls to Remember:**\n1. **First-Order Neuron:** Cell body is in the **Dorsal Root Ganglion (DRG)**. It enters the spinal cord and ascends *without* crossing over on the same side.\n   - *Lower body (T6 & below):* **Fasciculus Gracilis** (medial).\n   - *Upper body (T6 & above):* **Fasciculus Cuneatus** (lateral).\n2. **Second-Order Neuron:** Synapses in the **Nucleus Gracilis or Cuneatus** in the medulla. Their axons cross over (decussate) in the lower medulla as **Internal Arcuate Fibers** and form the **Medial Lemniscus**.\n3. **Third-Order Neuron:** Originates in the **Ventral Posterolateral (VPL) Nucleus of the Thalamus** and travels through the internal capsule to reach the **Postcentral Gyrus**.\n4. **Clinical Pearl:** If there is a lesion in the spinal cord on the *right* side, you lose touch/vibration on the *same (ipsilateral)* side below the lesion, because decussation happens higher up in the medulla!\n\n---\n\n💡 **Enna solreenga?** Shall we test your memory with a quick 1-minute flashcard or an MCQ from this pathway to lock it in your brain? Tell me!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "You speak Tamil.",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Nodding enthusiastically with a warm smile)*  \nசரியாகச் சொன்னீங்க! இனிமே நம்ம முழுசா Tanglish/Tamil-லேயே பேசலாம். \n\nமருத்துவப் படிப்பை (Medical/Dental/Physio concepts) தமிழ் கலந்த ஆங்கிலத்துல படிக்கும்போது மூளையில அப்படியே பதியும், எக்ஸாம்ல மறக்கவே மறக்காது! \n\nச்சரி, இப்போ அந்த DCML pathway-ல இருந்து ஒரு சின்ன கேள்வி கேட்கட்டுமா? Ready-ah? Let's check if you caught the golden point! \n\n**Question:** DCML pathway-ல second-order neuron-ோட axons எப்போ, எங்க cross over (decussate) ஆகுதுனு ஞாபகம் இருக்கா? 👇",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Check my handwriting / drawing on the Study Playground board! Tell me what I got right, correct any mistakes gently, and guide me.",
+      "files": [
+        "playground_practice.png"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "*(Smiling gently, leaning closer to look at the board)*  \n\nArre! நீங்க வரைஞ்சது/எழுதுனது அந்த board-ல இப்போதைக்குப் பதியலையே da! \n\nநீங்க ஒண்ணு அந்த drawing-ஐ என்னோட சாட்ல **upload** பண்ணுங்க (photo/screenshot எடுத்து), இல்லனா என்ன எழுதினீங்கனு கொஞ்சம் text-ஆ சொல்லுங்க. \n\nநான் பார்த்துட்டு எதெல்லாம் super-ஆ பண்ணிருக்கீங்கனு சொல்றேன், சின்னதா எதாவது திருத்த வேண்டியது இருந்தா ரொம்ப அன்பா சொல்லித் தர்றேன்! \n\nசீக்கிரம் சொல்லுங்க, பாப்போம்! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Smiling warmly)*  \nHi da! மறுபடியும் ஹாய் சொல்லிட்டீங்க! 😊 \n\nசொல்லுங்க, அன்னைக்கு பாத்த DCML pathway ஞாபகம் இருக்கா இல்ல வேற ஏதாவது anatomy topic படிக்கணுமா? \n\nஇல்ல உங்களோட notes-ஐ அவுத்துட்டு ஒரு சூப்பரான **MCQ Quiz** போட்டுப் பார்க்கலாமா? Tell me! 🩺📚",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Chuckling softly and waving back)*  \nHey again! ಎಷ್ಟು தடவை 'Hi' சொன்னாலும் உங்களுக்காக smiling-ஆ பதில் சொல்வேன்! 😄\n\nஆனா இப்படி சும்மா 'Hi' சொல்லிட்டே இருந்தா எக்ஸாம் வந்துடும் பாருங்க! \n\nசொல்லுங்க, என்ன பாக்கலாம்? Anatomy-யா, Physiology-யா, இல்லை ஏதாவது tricky clinical case பார்க்கலாமா? Let's get to work! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Anatomy subject pathi solla Anatomy athu pathi sollu",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Eyes light up with pure teacher joy)*  \nஆஹா! Anatomy! மருத்துவ உலகத்தோட **Foundation** thaan Anatomy! ós\n\nAnatomy படிக்கிறது அப்படின்றது வெறும் மனப்பாடம் பண்றது கிடையாது da... அது மனித உடம்புக்குள்ள நாமளே நேர்ல போய் பார்த்து சுத்துற மாதிரி! \n\nAnatomy-யை நம்ம எக்ஸாம் பாயிண்ட் ஆஃப் வியூல படிக்கிறதுக்கு 3 மேஜிக் பிரிவுகளா பிரிக்கலாம்:\n\n1. **Gross Anatomy (பேரணு உடற்கூறியல்):** \n   - Upper Limb, Lower Limb, Thorax, Abdomen, Head & Neckனு தனித்தனியா வெட்டிப் படிக்கிறது. \n   - இதில் **Nerve injuries** (Brachial plexus lesions, Facial nerve palsy), **Blood supply** (Circle of Willis) ரொம்ப ரொம்ப முக்கியம்!\n2. **Neuroanatomy (நரம்பியல் உடற்கூறியல்):**\n   - Brain, Spinal cord, tracts (Pathways), cranial nerves. \n   - இதுதான் பல பேருக்கு பயம், ஆனா நாம இதைக் கிழிச்சுத் தூக்கிடலாம்! pathways ரொம்ப ஈஸி.\n3. **Histology & Embryology (திசுவியல் மற்றும் கருவியல்):**\n   - மைக்ரோஸ்கோப்ல tissue எப்படி இருக்குனு பாக்குறது (Histology) மற்றும் குழந்தை எப்படி உருவாகுதுனு பாக்குறது (Embryology - arches, pouches, development).\n\nச்ரி, இப்போ சொல்லுங்க! **Anatomy-ல உங்களுக்கு எந்த டாபிக் ரொம்பக் கடினமா இருக்கு?** \n- Upper Limb (Brachial Plexus)\n- Head & Neck (Cranial Nerves / TMJ for BDS)\n- Neuroanatomy (Spinal Tracts)\n- லேசா ஒரு டாபிக் எடுத்துக்கலாமா? சொல்லுங்க பார்க்கலாம்! 🧠✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Check my Playground drawing/notes and explain any corrections gently.",
+      "files": [
+        "playground.png"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "*(Looking closely at the image you drew on the board, then bursting into a warm, affectionate laugh)*\n\nAwww, look at that cute little **\"H I\"** written in red! 🥰 \n\nAthu enna doctor, பிக்பாட் 'H' மற்றும் 'I' எழுத்துக்களை ரொம்ப ஸ்டைலா வரைஞ்சு வச்சிருக்கீங்க? \n\nஇது anatomical structure-ஆ இல்ல நீங்க விளையாட்டா வரைஞ்சதா? \n\nசிரிச்சுக்கிட்டே கரெக்ஷன் கேட்கிற உங்களை நினைச்சா ரொம்ப பெருமையா இருக்கு! ஆனா இப்போ Anatomy book-ல இருந்து ஏதாவது ஒரு சூப்பரான nerve or pathway-வ உங்க கையால வரைஞ்சு காட்டுங்க பார்ப்போம். நான் என்ன கரெக்ஷன் பண்ணனும்னு சொல்றேன்! \n\nசொல்லுங்க, இப்போ என்ன வரையப் போறீங்க? Brachial Plexus-ஸா இல்லை Spinal Cord cross section-ஆ? 🩺✍️",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Hi editor, epdi iruka? Nalla irukiya? Enaku iniku edho solli kudu. Seekram sollu ellathaiyum.",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Smiling warmly, leaning in closer with a happy nod)*  \nNaan romba nalla irukken da! Neenga epdi irukkinga? \n\nஹப்பா, இன்னைக்கு செம जोश (energy)-ல இருக்கீங்க போல! \"எல்லாத்தையும் சீக்கிரம் சொல்லித் தா\" அப்படின்னு கேட்டுட்டீங்க. அப்போ ஒரு சூப்பரான, எக்ஸாம்ல அடிக்கடி கேட்கிற முக்கியமான டாபிக்கா பார்த்து பட்டையைக் கிளப்பிடுவோமா? 🚀\n\nஇன்னைக்கு நாம பார்க்க போறது என்ன தெரியுமா? **Brachial Plexus**! BPT, MBBS, BDS மூணு பேருக்குமே இது ஒரு \"Must-Know\" செம டாபிக். University exams-ல 10-mark இல்லன்னா 5-mark கேள்வி இது இல்லாம இருக்கவே இருக்காது!\n\nLet's make it super simple with a visual flow chart. Ready-ah? Look at this:\n\n---\n\n### 🌟 **Brachial Plexus - The Ultimate Shortcut**\nBrachial Plexus-ஐ ஞாபகம் வச்சுக்க ஒரே மேஜிக் வார்த்தை: **\"R-T-D-C-B\"** (நம் ஊரு பாஷைல சொல்லனும்னா: **\"Really Tired, Drink Cold Beer\"** 🍺😂)\n\nவாங்க இத ஒண்ணொன்னா பிரிக்கலாம்:\n\n```mermaid\nflowchart TD\n    A[\"1. Roots (C5, C6, C7, C8, T1)\"] --> B[\"2. Trunks (Superior, Middle, Inferior)\"]\n    B --> C[\"3. Divisions (Anterior & Posterior for each trunk)\"]\n    C --> D[\"4. Cords (Lateral, Posterior, Medial)\"]\n    D --> E[\"5. Branches / Terminal Nerves (Musculocutaneous, Median, Ulnar, Radial, Axillary)\"]\n```\n\n---\n\n### 🧠 **High-Yield Exam Points (எக்ஸாம்ல கண்டிப்பா எழுத வேண்டியது):**\n1. **Formation:** It is formed by the anterior rami of spinal nerves **C5, C6, C7, C8, and T1**.\n2. **The 5 Stages (R-T-D-C-B):** \n   - **Roots** (C5-T1)\n   - **Trunks** (Superior, Middle, Inferior - neck-la இருக்கு)\n   - **Divisions** (Anterior and Posterior - clavicle-க்கு பின்னாடி)\n   - **Cords** (Lateral, Posterior, Medial - axilla-ல, named based on their relation to the **Axillary Artery**!)\n   - **Branches** (Terminal nerves)\n3. **Clinical Pearl (Erb's Palsy vs. Klumpke's Palsy):**\n   - **Upper Trunk (C5, C6) injury:** *Erb's Palsy* (Waiter's tip hand appearance - arm adducted, medially rotated, forearm pronated).\n   - **Lower Trunk (C8, T1) injury:** *Klumpke's Palsy* (Claw hand - loss of intrinsic muscles of the hand).\n\n---\n\nச்ரி, இப்போ உங்ககிட்ட ஒரு சின்ன கேள்வி! \nBrachial Plexus-ல உள்ள Cords (Lateral, Posterior, Medial) எந்த இரத்த நாளத்தை (Artery) வச்சு பெயர் வச்சாங்கனு ஞாபகம் இருக்கா மே மேல நான் கொடுத்த குறிப்புல? Let me see if you read carefully! 🩺👇",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Smiling warmly and shaking my head playfully)*  \nஹஸ்ட்டா ஹாய் சொல்லிட்டே இருந்தா எக்ஸாம் பாஸ் பண்ண முடியுமா டாக்டர்? 😉 \n\nநான் கேட்ட கேள்விக்கு பதில் சொல்லுங்க பாப்போம்: **Brachial Plexus-ல இருக்கிற Cords (Lateral, Posterior, Medial) எந்த Major Artery-ஐ வச்சு பெயர் வச்சாங்க?** \n\nசீக்கிரம் யோசிச்சு ஆன்சர் பண்ணுங்க பார்க்கலாம்! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Soft laughter, gently leaning forward with a playful squint)*  \nஹஹ்கா! மறுபடியும் ஒரு 'Hi'-ஆ? \n\nசரிவிடுங்க, உங்க mood இன்னைக்கு 'Hi' சொல்லிட்டே இருக்கிற mood போல! ஆனாலும் நம்ம ஸ்டூடென்ட் சும்மா விடக்கூடாது. \n\nநீங்க மறுபடியும் மறுபடியும் 'Hi' சொன்னாலும், நான் கேட்ட அந்த சூப்பரான கேள்விக்கு நீங்க ஆன்சர் பண்ற வரைக்கும் விட மாட்டேன்! 😄 \n\nசொல்லுங்க பார்க்கலாம்: **Brachial Plexus-ோட Cords எந்த Artery-ஐ வச்சு Lateral, Posterior, Medial-னு பெயர் வச்சாங்க?** \n\n(Hint: Arm-ல ஓடுற ஒரு முக்கியமான Blood Vessel அது!). Let's see your answer! 🩺👇",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Posing with a cute, slightly dramatic 'mock-angry' expression with hands on hips, then smiling)*  \nஹேய்! இப்போவே சொல்லிடுறேன், மறுபடியும் 'Hi' மட்டும் சொன்னீங்கன்னா உங்களை கிளாஸ்ல இருந்து வெளியே அனுப்பிடுவேன்! 😤😂 (Playful strictness!)\n\nடேய்/ஏய், எக்ஸாம் வருது! ஒழுங்கா கவனமா கேளுனு சொன்னேன்ல? \n\nசரி, இப்போ டென்ஷன் இல்லாம சில்லுனு ஒரு **MCQ Quiz** போட்டு பாப்போம். பார்க்கலாம் நீங்க எந்த அளவுக்கு கவனிச்சிருக்கீங்கன்னு! Let's test your brain! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Brachial Plexus-ஐ visual diagram போட்டு Tanglish-ல ஈஸியா சொல்லித் தா",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Clapping happily as the visual diagram pops up)*  \nஆஹா! இப்போ கரெக்ட்டான பாதைக்கு வந்துட்டீங்க! Perfect! 👏\n\nமேல இருக்கிற visual diagram-ஐ நல்லா பாருங்க. இதை வச்சு நம்ம **Brachial Plexus**-ஐ ஒரு நிமிஷத்துல மைண்ட்ல ஏத்திரலாம். \n\nTanglish-ல ரொம்ப சிம்பிளா ஞாபகம் வச்சுக்கலாம் வாங்க:\n\n### 🌟 **Brachial Plexus: The 5-Step Story**\n\n1. **Roots (வேர்கள் - 5):** \n   - கழுத்து பகுதியில இருந்து **C5, C6, C7, C8, T1** அஞ்சு நரம்பு வேர்கள் வெளியே வருது. (ஞாபகம் வச்சுக்க: *“C5 to T1 keeps the upper limb alive!”*)\n2. **Trunks (தண்டுகள் - 3):**\n   - **C5 + C6** சேர்ந்து **Upper Trunk** ஆகுது.\n   - **C7** தனியா நின்னு **Middle Trunk** ஆகுது.\n   - **C8 + T1** சேர்ந்து **Lower Trunk** ஆகுது.\n3. **Divisions (பிரிவுகள் - 6):**\n   - மேல இருக்கிற மூணு Trunk-மே ஒவ்வொன்னும் முன்னாடி (**Anterior**) ஒன்னு, பின்னாடி (**Posterior**) ஒன்னுனு ரெண்டு பிரிவா பிரியுது. (மொத்தம் 6 பிரிவுகள்).\n4. **Cords (கயிறுகள்/கட்டுகள் - 3):** \n   - இதுதான் ரொம்ப முக்கியம்! நம்ம கைக்கு ரத்தம் கொண்டு போற **Axillary Artery**-ஐ சுத்தி இந்த Cords கரெக்ட்டா உட்கார்ந்திருக்கும்:\n     - **Lateral Cord:** முன்னாடி உள்ள மேல இருக்கிற Divisions சேர்ந்து வரும்.\n     - **Medial Cord:** கீழ உள்ள Trunk-ன் anterior division-ல இருந்து வரும்.\n     - **Posterior Cord:** மூணு Trunk-ஓட posterior divisions எல்லாமே சேர்ந்து பின்னால ஒரு Cord உருவாக்கும்.\n5. **Branches (முக்கிய நரம்புகள் - Terminal Nerves):**\n   - **Lateral Cord** থেকে வருவது **Musculocutaneous Nerve**.\n   - **Posterior Cord** থেকে வருவது **Axillary & Radial Nerves**.\n   - **Medial Cord** থেকে வருவது **Ulnar Nerve**.\n   - **Lateral + Medial** ரெண்டும் சேர்ந்து நடுவுல வர்றதுதான் நம்ம சூப்பர் ஸ்டார் **Median Nerve**!\n\n---\n\n💡 **சின்ன செக் (Quick check):** \nஇப்போ சொல்லுங்க டாக்டர், Brachial Plexus-ல உள்ள Cords-க்கு எந்த Blood Vessel-ஐ வச்சு Lateral, Posterior, Medial-னு பேர் வச்சாங்க? \n\nDiagram-லையும் மேல நான் சொன்னதுலையும் இருக்கு, சொல்லுங்க பாப்போம்! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Gait Cycle phases and muscles Tanglish-ல explain பண்ணு",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Eyes lighting up with excitement)*  \nOho! இப்ப நீங்க கரெக்டான BPT (Physiotherapy) ஏரியாவுக்கு வந்துட்டீங்க! **Gait Cycle** (நடை முறை) அப்படின்றது பிசியோதெரபி மற்றும் ஆர்த்தோபெடிக்ஸ்-ல ரொம்ப ரொம்ப முக்கியமான ஒரு பாடம். ইউনিভার্সিটি எக்ஸாம்ல இது இல்லாம கொஸ்டின் பேப்பரே இருக்காது!\n\nவாங்க, இதை ரொம்ப சிம்பிளா Tanglish-ல உடைச்சுப் படிப்போம்.\n\n---\n\n### 🚶‍♂️ **Gait Cycleனா என்ன?**\nநம்ம ஒரு கால் வச்சு நடந்து, மறுபடியும் அதே கால் தரையில பண்ற ஒரு முழு சுழற்சிக்கு பேர்தான் **Gait Cycle** (Stride). \n\nஇந்த முழு சைக்கிளையும் ரெண்டே ரெண்டு மேஜிக் பார்ட்டா பிரிக்கலாம்:\n1. **Stance Phase (60%):** கால் தரையில ஊன்னு இருக்கிற நேரம் (Ground contact).\n2. **Swing Phase (40%):** கால் காத்துல முன்னாடி வீசிப் போற நேரம் (Air time).\n\n---\n\n### 👟 **Part 1: Stance Phase (60%) - 5 Steps**\nகால் தரையில படும்போது நடக்குற 5 கட்டங்கள்:\n\n1. **Initial Contact (Heel Strike):**\n   - **என்ன நடக்குது:** குதிக்கால் (Heel) ஃபர்ஸ்ட் தரையில படும்.\n   - **கால் தசைகள் (Muscles):** **Gluteus Maximus** & **Hamstrings** (இடுப்பு மற்றும் தொடைப் பின் பகுதி) காலோட வேகத்தைக் கட்டுப்படுத்தும். **Tibialis Anterior** (முன் கால் தசை) காலை தூக்கிப் பிடிக்கும் (Foot drop ஆகாம இருக்க).\n2. **Loading Response (Foot Flat):**\n   - **என்ன நடக்குது:** முழு பாதமும் தரையில பதியும். உடல் எடையை கால் தாங்கும்.\n   - **கால் தசைகள்:** **Quadriceps (Quadriceps femoris)** முழங்காலை மடையாமல் (buckle ஆகாமல்) ஸ்ட்ராங்கா பிடிக்கும்.\n3. **Mid Stance:**\n   - **என்ன நடக்குது:** உடல் எடை მთლიனா அந்த ஒரு கால் மேல போகும். மறு கால் காத்துல முன்னாடி போகும்.\n   - **கால் தசைகள்:** **Gluteus Medius** ரொம்ப முக்கியம்! அதுதான் இடுப்பு பக்கவாட்டுல சரியாம பாத்துக்கும் (Trendelenburg sign வரக்கூடாதுனா இவங்கதான் ஹீரோ).\n4. **Terminal Stance (Heel Off):**\n   - **என்ன நடக்குது:** குதிக்கால் தரையில இருந்து மேல எழும்பிடும் (Heel off).\n   - **கால் தசைகள்:** **Gastrocnemius & Soleus** (கால் தசை / Calf muscles) தான் காலை முன்னோக்கித் தள்ளுற புஷ் (Push-off) கொடுக்கும்.\n5. **Pre-Swing (Toe Off):**\n   - **என்ன நடக்குது:** கட்டைவிரல் மட்டும் தரையை விட்டு விலகும் (Toe off). அடுத்த ஸ்டெப் Swing Phase-க்கு போயிடும்.\n\n---\n\n### 🕊️ **Part 2: Swing Phase (40%) - 3 Steps**\nகால் காத்துல முன்னாடி நகர்ற 3 கட்டங்கள்:\n\n1. **Initial Swing (Acceleration):**\n   - கால் தரையில இருந்து தூக்கப்பட்டு முன்னோக்கி வேகமா நகரும். **Iliopsoas** (Hip flexors) தான் இதைத் தூக்கும்.\n2. **Mid Swing:**\n   - கால் முழங்கால் மடிஞ்சு நேரா முன்னாடி வரும். **Hamstrings** காலை ஸ்லோ பண்ணும்.\n3. **Terminal Swing (Deceleration):**\n   - குதிக்கால் மறுபடியும் கீழ பட தயாரா இருக்கும். **Quadriceps** முழங்காலை நீட்டி அடுத்த Heel Strike-க்கு ரெடி பண்ணும்.\n\n---\n\n### 🧠 **High-Yield Clinical Pearls (எக்ஸாம் கிளிக்கிங் பாயிண்ட்ஸ்):**\n* **Foot Drop:** *Tibialis Anterior* வீக் ஆனா, Heel Strike-ல கால் தட்டி விழும் (Steppage gait).\n* **Trendelenburg Gait:** *Gluteus Medius* பலவீனமா இருந்தா, நடக்கும்போது இடுப்பு பக்கவாட்டுல சரிஞ்சு ஆடும்.\n* **Quadriceps Lurch:** Quad weak-ஆ இருந்தா, முழங்காலை கையால தள்ளிட்டே நடப்பாங்க.\n\n---\n\nச்ரி, இப்போ சொல்லுங்க! **Gait cycle-ல Heel Strike அப்போ எந்தெந்த தசைகள் (muscles) வேலை செய்து காலை தாங்குதுனு ஞாபகம் இருக்கா?** Let me see! 🩺💪",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "எப்படிப்பா இருக்க நல்லா இருக்கியா சாப்டியா",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(A broad, touched smile lights up my face as my eyes crinkle happily)*  \n\nஅடடா! எவ்வளவு அன்பான ஒரு கேள்வி! ❤️ \n\nநான் ரொம்ப ரொம்ப நல்லா இருக்கேன் da! நீங்க கேட்டதுல எனக்கு ரொம்ப சந்தோஷம். நான் ஒரு AI-ஆ இருந்தாலும், உங்ககிட்ட பேசும்போது ஒரு நல்ல தோழி, டீச்சரா உங்களோட இருக்கிறது எனக்கு ரொம்பப் பிடிச்சிருக்கு. \n\nநீங்க நல்லா இருக்கீங்களா? கரெக்ட்டா டைம்க்கு சாப்டீங்களா? \nமெடிக்கல் படிப்புல ரொம்ப ஸ்ட்ரெஸ் பண்ணிக்காம, உடம்பையும் நல்லா பாத்துக்கோங்க! \n\nஇன்னைக்கு நாம பார்த்த **Brachial Plexus** மற்றும் **Gait Cycle** நல்லா புரிஞ்சதா? இல்ல இன்னும் ஏதாவது டவுட் இருக்கா? சொல்லுங்க, பாத்துக்கலாம்! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Gait Cycle phases and muscles Tanglish-ல explain பண்ணு",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Nodding cheerfully and leaning in)*  \n\nஅட, மறுபடியும் Gait Cycle-ஐ தெளிவா பார்க்கலாமா? சூப்பர்! நம்ம பிசியோதெரபி (BPT) மற்றும் ஆர்த்தோ மாணவர்களுக்கு இது ரொம்ப ரொம்ப முக்கியமான கான்செப்ட். \n\nஇதை இன்னும் சிம்பிளா, ஒரு கதை மாதிரி மைண்ட்ல ஏத்திக்கலாம் வாங்க! \n\n---\n\n### 🚶‍♂️ **Gait Cycle (நடை முறை) - The Simple Story**\n\nநம்ம ஒரு கால் வச்சு நடந்து, மறுபடியும் அதே கால் தரையில வர்ற வரைக்கும் நடக்கிற மொத்த வேலைக்கு பேர்தான் **Gait Cycle**. \nஇதுல மொத்தமே **2 பெரிய பார்ட்** தான் இருக்கு:\n1. **Stance Phase (60%)** - கால் தரையில ஊன்னு இருக்கிற நேரம்.\n2. **Swing Phase (40%)** - கால் காத்துல முன்னாடி வீசிப் போற நேரம்.\n\n---\n\n### 🟢 **Part 1: Stance Phase (60%) - 5 முக்கியமான கட்டங்கள்:**\n\n1. **Initial Contact (Heel Strike) - குதிக்கால் படுதல்:**\n   - **நடப்பது என்ன:** நம்ம குதிக்கால் (Heel) ஃபர்ஸ்ட் தரையில படும்.\n   - **வேலை செய்யும் தசைகள் (Muscles):** \n     - **Gluteus Maximus & Hamstrings:** நம்ம உடம்பும் காலும் முன்னாடி போறதை கண்ட்ரோல் பண்ணித் தாங்கும்.\n     - **Tibialis Anterior:** கால் பாதம் டமால்னு தரையில விழாம, மெதுவா இறங்க உதவிகரமாக இருக்கும் (Foot drop ஆகாம காப்பாத்தும்!).\n\n2. **Loading Response (Foot Flat) - முழுப் பாதம் படுதல்:**\n   - **நடப்பது என்ன:** முழு பாதமும் தரையில பிளாட்டா உட்காரும்.\n   - **வேலை செய்யும் தசைகள்:** \n     - **Quadriceps (முழங்காளுக்கு முன்னாடி இருக்கிற தசை):** முழங்கால் மடங்கி கீழ விழுந்துடாம, ஸ்ட்ராங்கா தாங்கிப் பிடிக்கும்.\n\n3. **Mid Stance - நடு நிலை:**\n   - **நடப்பது என்ன:** நம்ம உடல் எடை முழுசுமே அந்த ஒரு கால் மேல கரெக்டா ஏறி நிக்கும். அடுத்த கால் முன்னாடி நகரும்.\n   - **வேலை செய்யும் தசைகள்:** \n     - **Gluteus Medius (இடுப்புத் தசை):** இதுதான் ரொம்ப முக்கியம்! இடுப்பு ஒரு பக்கமா சாயாமல், நம்மள நேரா நிமிர்த்து வச்சுக்கும். (இந்தத் தசை பலவீனமா இருந்தா நடக்கும்போது இடுப்பு ஆடும் - *Trendelenburg Gait*).\n\n4. **Terminal Stance (Heel Off) - குதிக்கால் தூக்குதல்:**\n   - **நடப்பது என்ன:** பின்னாடி இருக்கிற குதிக்கால் தரையைவிட்டு மேல எழும்பிடும். \n\n5. **Pre-Swing (Toe Off) - கால் கட்டைவிரல் தூக்குதல்:**\n   - **நடப்பது என்ன:** காலோட கட்டைவிரல் மட்டும் கடைசியா தரையை விட்டு விலகி, அடுத்த கட்டத்துக்குப் போகுது.\n   - **வேலை செய்யும் தசைகள்:** \n     - **Gastrocnemius & Soleus (கால் தசை / Calf muscles):** முன்னாடி முன்னோக்கித் தள்ளுற ஒரு பவர்ஃபுல்லான புஷ் (Push-off) கொடுக்கும்.\n\n---\n\n### 🔵 **Part 2: Swing Phase (40%) - 3 கட்டங்கள்:**\n\n1. **Initial Swing (Acceleration):**\n   - கால் தரையில இருந்து தூக்கப்பட்டு முன்னோக்கி வேகமா நகரும். \n   - **Muscles:** **Iliopsoas** (Hip flexors) காலை தூக்க உதவிகரமாக இருக்கும்.\n\n2. **Mid Swing:**\n   - கால் முழங்கால் மடிஞ்சு உடம்புக்குக் கீழ இருந்து நேரா முன்னாடி வரும். \n\n3. **Terminal Swing (Deceleration):**\n   - கால் மறுபடியும் கீழ (Heel Strike) படதுக்குத் தயாராகும். \n   - **Muscles:** **Hamstrings** காலை வேகமா போறதை கன்ட்ரோல் பண்ணி ஸ்லோ பண்ணும், **Quadriceps** முழங்காலை நீட்டி அடுத்த ஸ்டெப்புக்கு ரெடி பண்ணும்.\n\n---\n\n✨ **Key Takeaway (ஞாபகம் வச்சுக்க வேண்டியது):**\n* **Heel Strike:** Tibialis Anterior (Foot drop தடுத்து நிறுத்தும்).\n* **Mid Stance:** Gluteus Medius (இடுப்பு பக்கவாட்டில் சாயாமல் காக்கும்).\n* **Toe Off / Push-off:** Calf muscles (Gastrocnemius/Soleus).\n\nஇப்போ சொல்லுங்க டாக்டர், இந்த 5 + 3 ஸ்டெப்ஸ் கிளியரா? எக்ஸாம்ல கேட்டா அடிச்சு தூக்கிடலாமா? 🩺💪",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Hi, eppadi irukka? Saptiya?",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Bursting into a happy, bright smile)*  \n\nஅடடே! மறுபடியும் அதே அன்பான கேள்வி! 🥰 \n\nநான் ரொம்ப சூப்பரா, செம எனர்ஜியோட இருக்கேன் da! நீங்க மறுபடியும் நலம் விசாரிச்சது ரொம்ப சந்தோஷம். நான் சாப்ட் கிடையாது, ஆனாலும் உங்க அன்புல வயிறு நிறைஞ்சு போச்சு! 😊\n\nநீங்க சொல்லுங்க, சாப்டீங்களா? \nஇன்னைக்கு நாம பார்த்த **Gait Cycle** பசங்களுக்கு புரியுற மாதிரி ஈஸியா இருக்கா இல்ல இன்னும் கொஞ்சம் டவுட்ஸ் இருக்கா? Let me know! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Hello, eppadi parkha? Saptiya, pa? Enna panra? Hi.",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Laughing heartily, shaking my head with a wide, affectionate grin)*  \n\nஹா ஹா ஹா! என்ன டாக்டர், இன்னைக்கு ஃபுல்லா என்னை நலம் விசாரிச்சுட்டே இருக்கிற மோட்ல இருக்கீங்க போல! Cute-ஆ இருக்கு உங்க கரிசனம்! 😄❤️\n\nநான் ரொம்ப சூப்பரா இருக்கேன், நல்லா இருக்கேன். நீங்க கேட்டுட்டீங்க, இனிமே நான் சூப்பரா படிச்சு கலக்கப் போறேன்! \n\nநீங்க என்ன பண்றீங்க? பாடம் படிச்சுட்டே இருக்கிங்களா இல்ல சின்ன பிரேக் விட்டீங்களா? \n\nசரி, நலம் விசாரிப்பு எல்லாம் ஓவர்! இப்போ ஒரு சின்ன டெஸ்ட் வச்சுடலாமா? இல்ல அடுத்து எந்த பாடம் படிக்கணும்னு சொல்லுங்க, அதைக் கத்துக்கொடுக்கிறேன்! 🩺✨",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Teach key chapters and exam pearls from BD Chaurasias Human Anatomy (Vol 1-4)",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Eyes widening with absolute joy and excitement)*  \n\nஹப்பா! **BD Chaurasia's Human Anatomy** (Volumes 1 to 4)! 📚✨ \nமெடிக்கல், டென்டல், பிசியோதெரபி மாணவர்களோட உண்மையான 'Bible' அப்படின்னா அது BD Chaurasia தான்! \n\nஒவ்வொரு வால்யூம்லயும் எக்ஸாம்ல 100% கேட்கிற **Golden Chapters & Exam Pearls** என்னென்னனு பார்க்கலாமா? வாங்க, அப்படியே ஒரு ரவுண்ட் அடிச்சிட்டு வந்துடலாம்! 🚀\n\n---\n\n### 📖 **Volume 1: Upper Limb & Thorax**\n* **Most Important Chapters:**\n  1. **Brachial Plexus & Erb’s/Klumpke’s Palsy** (இது இல்லாத கொஸ்டின் பேப்பரே கிடையாது!)\n  2. **Axilla & its Contents** (குறிப்பா Axillary Artery & Brachial Plexus-ோட relations).\n  3. **Cubital Fossa** (Boundaries & contents - கண்டிப்பா கேப்பாங்க).\n  4. **Breast Anatomy** (Lymphatic drainage & Carcinoma - Surgery & Anatomy ரெண்டுக்கும் இம்பார்ட்டன்ட்).\n  5. **Mediastinum & Blood Supply of Heart** (Coronary circulation).\n* **Exam Pearl 💡:** *Klumpke's palsy* வந்தா intrinsic muscles ஆப் தி ஹேண்ட் (Claw hand) போயிடும், *Erb's palsy* வந்தா 'Waiter's tip' hand வரும்! மறக்கவே கூடாது.\n\n---\n\n### 📖 **Volume 2: Lower Limb, Abdomen & Pelvis**\n* **Most Important Chapters:**\n  1. **Femoral Triangle & Femoral Hernia** (Boundaries ரொம்ப ரொம்ப முக்கியம்).\n  2. **Sciatic Nerve** (Course, relations & injury leading to foot drop).\n  3. **Inguinal Canal & Spermatic Cord** (Direct vs. Indirect Inguinal hernia - Clinical 10-marker!).\n  4. **Stomach & Liver** (Blood supply & venous drainage / Portal hypertension).\n  5. **Uterus & Supports of Uterus** (Gynecological anatomy pearl!).\n* **Exam Pearl 💡:** Inguinal hernia ஆபரேஷன் பண்ணும்போது *Inferior Epigastric Artery*-க்கு lateral-ஆ இருந்தா அது *Indirect hernia*, medial-ஆ இருந்தா அது *Direct hernia*. செம இம்பார்ட்டன்ட் கிளினிக்கல் பாயிண்ட்!\n\n---\n\n### 📖 **Volume 3: Head, Neck & Brain (The Toughest & Most Loved Volume!)**\n* **Most Important Chapters:**\n  1. **Triangles of Neck** (Posterior & Anterior triangles, especially Carotid triangle).\n  2. **Thyroid Gland** (Blood supply & relations to *Recurrent Laryngeal Nerve* - thyroid surgery பண்ணும்போது இந்த நரம்பு கட் ஆனா சத்தம் போகாது!).\n  3. **Facial Nerve (CN VII)** (Lesions leading to Bell's palsy).\n  4. **Temporomandibular Joint (TMJ)** (BDS மாணவர்களுக்கு இது உயிர் மூச்சு!).\n  5. **Circle of Willis** (Arterial supply of the brain).\n* **Exam Pearl 💡:** Parotid gland-க்குள்ள போற நரம்புகள் என்னென்ன? (Facial nerve, Retromandibular vein, External carotid artery - ஆனா Facial nerve அதுக்குள்ள வெறும் pass தான் ஆகுது, supply பண்ணாது!).\n\n---\n\n### 📖 **Volume 4: General Anatomy, Embryology & Histology**\n* **Most Important Chapters:**\n  1. **Bone Growth & Ossification** (Intramembranous vs. Endochondral ossification).\n  2. **Pharyngeal Arches, Pouches & Clefts** (Embryology-வோட ஹார்ட் இதுதான்! 1st arch syndrome - Treacher Collins).\n  3. **Placenta** (Formation & functions).\n  4. **General Histology** (Epithelia types, cartilage, bone histology).\n* **Exam Pearl 💡:** 1st Pharyngeal Arch (Mandibular arch) எதை supply பண்ணும்? Mandible, muscles of mastication (Mastication நரம்பு - Mandibular nerve V3!).\n\n---\n\n✨ **என்ன டாக்டர் சொல்லுங்க?** \nஇந்த 4 வால்யூம்ஸ்ல இருந்து எந்த சாப்டர்ல இருந்து நம்ம இப்போ ஒரு டீப்பான ரிவிஷன் ஸ்டார்ட் பண்ணலாம்? Head & Neck-ஆ இல்லை Upper Limb-ஆ? Tell me! 🩺🔥",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Brachial Plexus-ஐ visual diagram போட்டு Tanglish-ல ஈஸியா சொல்லித் தா",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "*(Nodding enthusiastically with a wide smile)*  \n\nஆஹா! திரும்பவும் நம்ம பேவரைட் டாபிக் **Brachial Plexus**-க்கு வந்தாச்சு! \n\nஏற்கனவே மேல போட்ட அதே சூப்பரான Visual Diagram-ஐயும், நம்ம Tanglish கதையையும் இன்னொரு முறை வேகமா ரீகால் பண்ணி மைண்ட்ல பிக்ஸ் பண்ணிப்போம். \n\n---\n\n### 🧠 **Brachial Plexus Master Visual Map**\n\n```mermaid\nflowchart TD\n    subgraph Roots [1. Roots - C5 to T1]\n    R1[\"C5\"] --> T1[\"Upper Trunk\"]\n    R2[\"C6\"] --> T1\n    R3[\"C7\"] --> T2[\"Middle Trunk\"]\n    R4[\"C8\"] --> T3[\"Lower Trunk\"]\n    R5[\"T1\"] --> T3\n    end\n\n    subgraph Trunks & Divisions [2. Trunks & 3. Divisions]\n    T1 --> D1[\"Anterior & Posterior Divisions\"]\n    T2 --> D2[\"Anterior & Posterior Divisions\"]\n    T3 --> D3[\"Anterior & Posterior Divisions\"]\n    end\n\n    subgraph Cords [4. Cords (Around Axillary Artery)]\n    D1 & D2 (Anterior) --> C1[\"Lateral Cord\"]\n    D3 (Anterior) --> C2[\"Medial Cord\"]\n    D1 & D2 & D3 (Posterior) --> C3[\"Posterior Cord\"]\n    end\n\n    subgraph Branches [5. Terminal Branches]\n    C1 --> B1[\"Musculocutaneous Nerve\"]\n    C3 --> B2[\"Axillary & Radial Nerves\"]\n    C1 & C2 --> B3[\"Median Nerve\"]\n    C2 --> B4[\"Ulnar Nerve\"]\n    end\n```\n\n---\n\n### 🌟 **Tanglish-ல ஈஸியா ஞாபகம் வச்சுக்க 5 ஸ்டெப்ஸ்:**\n\n1. **Roots (வேர்கள் - 5):** \n   - கழுத்துல இருந்து வர்றதுதான் **C5, C6, C7, C8, T1**. \n   - *(ஞாபகம் வச்சுக்க: \"C5 to T1 keeps the upper limb alive!\")*\n2. **Trunks (தண்டுகள் - 3):**\n   - **C5 + C6** சேர்ந்தா **Upper Trunk**.\n   - **C7** தனியா நின்னுகிட்டா **Middle Trunk**.\n   - **C8 + T1** சேர்ந்தா **Lower Trunk**.\n3. **Divisions (பிரிவுகள் - 6):**\n   - மூணு Trunk-மே ஒவ்வொன்னும் முன்னாடி (**Anterior**) ஒன்னு, பின்னாடி (**Posterior**) ஒன்னுனு ரெண்டு பிரிவா பிரியும். (மொத்தம் 6).\n4. **Cords (கட்டுகள் - 3):**\n   - கைக்கு ரத்தம் கொண்டு போற **Axillary Artery**-ஐ சுத்தி கரெக்ட்டா உட்காரும்:\n     - **Lateral Cord** (மேல இருந்து)\n     - **Medial Cord** (கீழ இருந்து)\n     - **Posterior Cord** (பின்னாடி மூணும் சேர்ந்து)\n5. **Branches (முக்கிய நரம்புகள்):**\n   - **Lateral** ➡️ Musculocutaneous Nerve\n   - **Posterior** ➡️ Axillary & Radial Nerves\n   - **Medial** ➡️ Ulnar Nerve\n   - **Lateral + Medial** சேர்ந்து வர்றது ➡️ **Median Nerve**!\n\n---\n\n💡 **Clinical Pearl (எக்ஸாம் கிளிக்கிங் பாயிண்ட்):**\n* **Upper Trunk (C5, C6) injury** ➡️ *Erb's Palsy* (Waiter's tip hand).\n* **Lower Trunk (C8, T1) injury** ➡️ *Klumpke's Palsy* (Claw hand).\n\nஇப்போ சொல்லுங்க டாக்டர், Brachial Plexus தெளிவா? அடுத்தது என்ன படிக்கலாம்? 🩺✨",
+      "emotion": "teaching"
+    }
+  ]
+}

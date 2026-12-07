@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STEM+ — Netflix-Style AI Medical Copilot (BDS / BPT / MBBS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@400;700&family=Kavivanar&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <!-- Fast GPU-Accelerated Colorful Netflix Medical Background Stage -->
+  <div class="nf-bg-stage">
+    <div id="nf-aurora" class="nf-aurora"></div>
+    <img id="nf-bg-img" class="nf-bg-img" src="/static/backgrounds/bg_hero.svg" alt="Medical Background" />
+    <canvas id="nf-particle-canvas" class="nf-particle-canvas"></canvas>
+    <div class="nf-bg-vignette"></div>
+  </div>
+
+  <!-- API Key Setup Banner -->
+  <div id="key-banner" class="key-banner">
+    <span>⚡ <strong>STEM+ Full AI, Anatomy Images & Gemini Live</strong> ஆக்டிவ் பண்ண, <strong>Settings</strong>-ல உங்க Gemini API Key-ஐ சேவ் பண்ணுங்க (Instant MCQs & Web Search உடனே வேலை செய்யும்!).</span>
+    <button class="send-btn" style="padding:5px 12px;font-size:12px;" onclick="document.getElementById('settings-modal').classList.add('open')">🔑 Enter API Key</button>
+  </div>
+
+  <!-- Netflix Top Navbar -->
+  <header class="nf-navbar">
+    <div class="nf-brand">
+      <div id="stem-avatar" class="avatar-pill" title="STEM+ Medical Scope">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+          <circle cx="20" cy="10" r="2" fill="#e50914" stroke="#0f172a"/>
+        </svg>
+      </div>
+      <div class="nf-logo" onclick="switchTab('tab-home')" style="color:#ffffff;">STEM<span>+</span></div>
+      <nav class="nf-nav-links">
+        <button class="nav-btn active" data-tab="tab-home">🏠 Home</button>
+        <button class="nav-btn" data-tab="tab-quiz">⚡ MCQs</button>
+        <button class="nav-btn" data-tab="tab-chat">💬 AI Tutor</button>
+        <button class="nav-btn" data-tab="tab-teacher-board">👩‍🏫 Teacher Board</button>
+        <button class="nav-btn" data-tab="tab-playground">✍️ My Practice</button>
+        <button class="nav-btn" data-tab="tab-live">🎙️ Live Talk</button>
+        <button class="nav-btn" data-tab="tab-cases">🩺 Cases</button>
+        <button class="nav-btn" data-tab="tab-book">📚 Books</button>
+        <button class="nav-btn" data-tab="tab-visual">🎨 Visual</button>
+      </nav>
+    </div>
+
+    <div class="nf-right">
+      <div class="nf-search-wrap">
+        <span>🔍</span>
+        <input id="global-search" type="text" placeholder="Fast search topics, MCQs, web..." />
+      </div>
+
+      <select id="bg-color-select" title="Background Color Theme">
+        <option value="crimson">🎬 Netflix Crimson</option>
+        <option value="cyan">💎 Cyber Neuro Cyan</option>
+        <option value="emerald">🌿 Bio Emerald</option>
+        <option value="violet">🔮 Royal Oncology Violet</option>
+        <option value="gold">🌅 Solar Sapphire Gold</option>
+        <option value="neon_icu">🫀 ICU Dual Neon Pulse</option>
+      </select>
+
+      <select id="voice-quick-select" title="Change STEM Woman Voice">
+        <option value="en-IN-NeerjaExpressiveNeural">🌸 Melody Girl (Smiling &amp; Fast!)</option>
+        <option value="ta-IN-PallaviNeural">👩 Pallavi (Melodic Tamil)</option>
+        <option value="en-IN-NeerjaNeural">👩 Neerja (Indian English)</option>
+        <option value="Aoede">👩 Aoede (Gemini 3.8)</option>
+        <option value="Leda">👩 Leda (Gemini 3.8)</option>
+        <option value="Sulafat">👩 Sulafat (Gemini 3.8)</option>
+        <option value="Achernar">👩 Achernar (Gemini 3.8)</option>
+      </select>
+      <span id="device-layout-badge" class="device-pill" title="Auto-adapted to your screen size">💻 Auto</span>
+      <button class="top-btn" id="btn-test-voice" title="Hear selected Woman Voice">🔊 Test</button>
+
+      <select id="language-select" title="Language">
+        <option value="Tanglish">Tanglish</option>
+        <option value="Tamil">தமிழ்</option>
+        <option value="English">English</option>
+        <option value="Multilingual">Auto</option>
+      </select>
+
+      <button class="top-btn" id="btn-barge-toggle" title="Auto-stop STEM speech when you start speaking">🛡️ Auto-Stop Voice: ON</button>
+      <button class="top-btn" id="btn-stop-speak" title="Stop STEM speaking immediately">🔇 Stop Voice</button>
+      <button class="top-btn red-cta" id="btn-top-live">🎙️ Live</button>
+      <button class="top-btn" id="btn-security-panel" title="Security Score & Privacy Shield">🛡️ Security <span id="sec-score-badge">95</span>%</button>
+      <button class="top-btn" id="btn-quick-lock" title="Lock App / Privacy Screen">🔒 Lock</button>
+      <button class="profile-chip" id="btn-profile" title="Edit Student Profile & Personalization">👤 <span id="profile-label">Doctor • ALL</span></button>
+      <button class="top-btn" id="btn-to-pet" title="Pet Mode">🐾</button>
+      <button class="top-btn" id="btn-settings" title="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="main-area">
+    <!-- TAB 0: NETFLIX HOME STREAMING HUB -->
+    <section id="tab-home" class="tab-panel active">
+      <!-- Specialization Switcher Bar -->
+      <div class="nf-spec-bar" id="course-spec-bar">
+        <button class="spec-pill active" data-course="ALL">⚡ All Specializations</button>
+        <button class="spec-pill" data-course="BDS">🦷 BDS Dental</button>
+        <button class="spec-pill" data-course="BPT">🏃 BPT Physiotherapy</button>
+        <button class="spec-pill" data-course="MBBS">🩺 MBBS Medicine</button>
+      </div>
+      <div class="nf-spec-bar" id="subject-spec-bar" style="display:none;margin-top:-6px;"></div>
+
+      <div class="nf-hero">
+        <div>
+          <span class="nf-hero-badge">STEM+ MEDICAL COPILOT • BDS • BPT • MBBS</span>
+          <h2 id="hero-title">Welcome back, Doctor!</h2>
+          <p id="hero-subtitle">உங்க Personalized Medical, Dental & Physiotherapy Study Stream. Instant MCQs, Live Voice Copilot, Visual Anatomy & Handwriting Playground — எல்லாம் ஒரே இடத்தில்!</p>
+          <div class="nf-hero-actions">
+            <button class="nf-btn-play" onclick="openInstantMcqs()">▶ Start Instant MCQs</button>
+            <button class="nf-btn-info" onclick="switchTab('tab-chat')">💬 Ask STEM Tutor</button>
+            <button class="nf-btn-info" onclick="switchTab('tab-playground')">✍️ Open Handwriting Board</button>
+          </div>
+        </div>
+        <div class="nf-stats-card" id="profile-stats-card">
+          <div style="color:#2dd4bf;font-weight:700;margin-bottom:4px;">🎯 Your Study Stats</div>
+          <div>Course: <strong id="stat-course">ALL</strong> • <span id="stat-year">2nd Year</span></div>
+          <div>MCQ Score: <strong id="stat-score">0 / 0 (0%)</strong></div>
+          <div>Emotion: <span id="emotion-badge">😊 Friendly</span></div>
+        </div>
+      </div>
+
+      <div id="search-live-results" style="display:none;margin-bottom:14px;"></div>
+
+      <div class="nf-row-title"><span>⚡ Quick High-Yield MCQs (Zero Wait!)</span></div>
+      <div class="nf-carousel" id="row-instant-mcqs"></div>
+
+      <div class="nf-row-title"><span>👩‍🏫 Interactive Modes &amp; Focus Picks</span></div>
+      <div class="nf-carousel" id="row-personalized"></div>
+
+      <div class="nf-row-title"><span>🩺 BDS • BPT • MBBS Complete Masterclasses</span></div>
+      <div class="nf-carousel" id="row-all-courses"></div>
+    </section>
+
+    <!-- TAB 1: INSTANT & FAST MCQs -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h2 style="margin:0;">⚡ Instant High-Yield MCQs & Fast AI Quiz</h2>
+          <span style="font-size:12px;color:#2dd4bf;">Filter instantly or generate custom AI MCQs</span>
+        </div>
+        <div class="form-grid">
+          <input id="quiz-topic" class="input-field" placeholder="Search or Enter Topic (e.g., Molar, Brachial Plexus, Cardiac)" />
+          <select id="quiz-course-filter" class="input-field">
+            <option value="ALL">All Courses (BDS + BPT + MBBS)</option>
+            <option value="BDS">BDS (Dental)</option>
+            <option value="BPT">BPT (Physiotherapy)</option>
+            <option value="MBBS">MBBS (Medicine)</option>
+          </select>
+          <input id="quiz-count" type="number" min="3" max="15" value="5" class="input-field" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="nf-btn-play" id="btn-instant-mcq">⚡ Load Instant MCQs (&lt;10ms)</button>
+          <button class="send-btn" id="btn-gen-quiz">🤖 Generate Fresh AI MCQs (Fast)</button>
+        </div>
+      </div>
+      <div id="quiz-results"></div>
+    </section>
+
+    <!-- TAB 2: STREAMING COPILOT CHAT -->
+    <section id="tab-chat" class="tab-panel">
+      <div class="quick-prompts">
+        <button class="q-chip" onclick="quickAsk('Brachial Plexus-ஐ visual diagram போட்டு Tanglish-ல ஈஸியா சொல்லித் தா')">🎨 Brachial Plexus Visual</button>
+        <button class="q-chip" onclick="quickAsk('Mandibular 1st Molar important points & flashcards குடு')">🦷 Dental Molar</button>
+        <button class="q-chip" onclick="quickAsk('Gait Cycle phases and muscles Tanglish-ல explain பண்ணு')">🏃 BPT Gait Cycle</button>
+        <button class="q-chip" onclick="quickAsk('Cardiac Cycle and Heart Sounds important university questions குடு')">🫀 Cardiac Cycle</button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg stem">
+          <div class="msg-meta">
+            <span>🩺 STEM+ Copilot • 😊 Friendly</span>
+            <button class="speak-mini" onclick="speakText('ஹாய்! நான் உங்க STEM+ Copilot! டைப் பண்ணுங்க, பதில் வந்த உடனே நான் பேசுவேன் — நீங்க பேச ஆரம்பிச்சா உடனே நிறுத்திடுவேன்!')">🔊 Listen</button>
+          </div>
+          ஹாய்! நான் உங்க <strong>STEM+ Copilot</strong> 🩺✨<br/>
+          பதில் டைப் ஆகி வரும்போதே உடனே பேசுவேன்; நீங்க பேச ஆரம்பிச்சா உடனே என் பேச்சை நிறுத்திட்டு உங்க பேச்சைக் கேட்பேன்!
+        </div>
+      </div>
+
+      <div class="chat-composer">
+        <div id="attach-chips" class="attach-chips"></div>
+        <div class="composer-row">
+          <input type="file" id="chat-file-input" multiple accept="image/*,audio/*,.pdf,.txt,.md,.csv" style="display:none" />
+          <button class="icon-btn" id="btn-attach" title="Photo, X-ray, Audio, PDF">📎 Attach</button>
+          <button class="icon-btn" id="btn-voice-type" title="Voice Type -> Text">🎤 Voice Type</button>
+          <button class="icon-btn" id="btn-voice-record" title="Send Voice Message">🔴 Voice Msg</button>
+          <textarea id="chat-input" rows="1" placeholder="கேளுங்க... (பதில் வந்ததும் தானாகவே பேசும்; நீங்க பேசினால் உடனே நிற்கும்!)"></textarea>
+          <button class="send-btn" id="btn-send">Send 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HANDWRITING PLAYGROUND -->
+    <section id="tab-playground" class="tab-panel">
+      <div class="panel-card pg-toolbar-card">
+        <div class="pg-top-row">
+          <h2 style="margin:0;">✍️ STEM+ Handwriting Study Playground</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="pg-theme" class="input-field" style="width:auto;">
+              <option value="notebook">📓 Ruled Notebook</option>
+              <option value="chalkboard">🏫 Green Chalkboard</option>
+              <option value="smartboard">🩺 Dark Smartboard</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+              <input type="checkbox" id="pg-autosync" checked /> Auto-Write All STEM Answers
+            </label>
+          </div>
+        </div>
+        <div class="composer-row" style="margin-top:10px;">
+          <input id="pg-topic" class="input-field" placeholder="Ask STEM to teach & write on board..." />
+          <button class="send-btn" id="btn-pg-teach">✍️ Teach & Write</button>
+        </div>
+        <div class="pg-tools-row">
+          <button class="icon-btn pg-tool active" data-tool="pen">✏️ Pen</button>
+          <button class="icon-btn pg-tool" data-tool="highlighter">🖍️ Highlight</button>
+          <button class="icon-btn pg-tool" data-tool="rect">⬜ Box</button>
+          <button class="icon-btn pg-tool" data-tool="circle">⭕ Circle</button>
+          <button class="icon-btn pg-tool" data-tool="arrow">➡️ Arrow</button>
+          <button class="icon-btn pg-tool" data-tool="eraser">🧽 Eraser</button>
+          <div class="pg-colors">
+            <button class="color-dot active" data-color="#1d4ed8" style="background:#1d4ed8;"></button>
+            <button class="color-dot" data-color="#dc2626" style="background:#dc2626;"></button>
+            <button class="color-dot" data-color="#0f766e" style="background:#0f766e;"></button>
+            <button class="color-dot" data-color="#d97706" style="background:#d97706;"></button>
+            <button class="color-dot" data-color="#f8fafc" style="background:#f8fafc;"></button>
+          </div>
+          <input id="pg-size" type="range" min="2" max="18" value="4" style="width:72px;" />
+          <input id="pg-img-input" type="file" accept="image/*" style="display:none" />
+          <button class="icon-btn" id="btn-pg-add-img">🖼️ Add Image</button>
+          <button class="icon-btn" id="btn-pg-undo">↩️ Undo</button>
+          <button class="icon-btn" id="btn-pg-replay">🔁 Replay</button>
+          <button class="icon-btn" id="btn-pg-clear-ink">🗑️ Clear Ink</button>
+          <button class="icon-btn" id="btn-pg-clear-all">🧹 Clear Board</button>
+          <button class="icon-btn" id="btn-pg-save">💾 PNG</button>
+          <button class="send-btn" id="btn-pg-check" style="padding:7px 12px;">🩺 Check My Work</button>
+        </div>
+      </div>
+
+      <div id="pg-board" class="pg-board theme-notebook">
+        <div id="pg-sheet" class="pg-sheet">
+          <div class="pg-margin-line"></div>
+          <div id="pg-handwriting-layer" class="pg-handwriting-layer">
+            <div class="pg-hw-header">🩺 STEM+ Practice Notebook</div>
+            <div id="pg-hw-body" class="pg-hw-body"></div>
+            <span id="pg-pen-nib" class="pg-pen-nib" style="display:none;">✍️</span>
+          </div>
+          <canvas id="pg-draw-canvas" class="pg-draw-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2B: DEDICATED AI TEACHER LIVE WRITE-AND-SPEAK BOARD (2nd Playground!) -->
+    <section id="tab-teacher-board" class="tab-panel">
+      <div class="panel-card pg-toolbar-card">
+        <div class="pg-top-row">
+          <h2 style="margin:0;">👩‍🏫 STEM Teacher's Live Board (எழுதி சொல்லித் தரும் வகுப்பறை)</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="tb-speed" class="input-field" style="width:auto;">
+              <option value="1.0">Speed: 1.0x</option>
+              <option value="1.15" selected>Speed: 1.15x (Crisp)</option>
+              <option value="1.35">Speed: 1.35x (Fast)</option>
+            </select>
+            <button class="icon-btn" id="btn-tb-pause">⏸️ Pause</button>
+            <button class="icon-btn" id="btn-tb-next">⏭️ Next Step</button>
+            <button class="icon-btn" id="btn-tb-repeat">🔁 Repeat</button>
+          </div>
+        </div>
+        <div class="composer-row" style="margin-top:10px;">
+          <input id="tb-topic" class="input-field" placeholder="What should STEM write & teach on the board? (e.g., Brachial Plexus, Caries Zones, Cardiac Cycle)" />
+          <button class="send-btn" id="btn-tb-start">👩‍🏫 Write & Teach Like a Teacher</button>
+        </div>
+        <div class="quick-prompts" style="margin-top:8px;margin-bottom:0;">
+          <button class="q-chip" onclick="startTeacherLesson('Brachial Plexus & Erb Palsy')">Brachial Plexus</button>
+          <button class="q-chip" onclick="startTeacherLesson('Zones of Enamel Caries')">Dental Caries Zones</button>
+          <button class="q-chip" onclick="startTeacherLesson('Cardiac Cycle Phases & Heart Sounds')">Cardiac Cycle</button>
+          <button class="q-chip" onclick="startTeacherLesson('Gait Cycle Stance and Swing')">Gait Cycle</button>
+        </div>
+      </div>
+
+      <div id="tb-board" class="tb-board">
+        <div class="tb-header-row">
+          <span id="tb-lesson-title">👩‍🏫 Classroom Blackboard — Pick a topic above!</span>
+          <span id="tb-live-badge" style="font-size:13px;font-family:Segoe UI,sans-serif;color:#5eead4;">Ready</span>
+        </div>
+        <div id="tb-steps-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+      <!-- Bottom Repeat & Controls Bar requested right below Teacher Board -->
+      <div class="tb-bottom-bar">
+        <span style="font-size:13px;color:#cbd5e1;">💬 மறுபடியும் கேட்கணுமா? கீழே உள்ள Repeat பட்டனை அழுத்துங்க:</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="send-btn" id="btn-tb-repeat-step-bottom">🔁 Repeat This Step (மறுபடியும் சொல்லு)</button>
+          <button class="nf-btn-play" id="btn-tb-repeat-all-bottom" style="padding:8px 14px;font-size:12.5px;">🔁 Repeat Full Lesson</button>
+          <button class="icon-btn" id="btn-tb-next-bottom">⏭️ Next Step</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE TALK -->
+    <section id="tab-live" class="tab-panel">
+      <div class="live-arena">
+        <div id="copilot-orb" class="copilot-orb" title="Start/Stop Live Talk">🩺</div>
+        <div>
+          <h2 id="live-status-title" style="margin:0 0 6px;">🎙️ STEM+ Live Voice Copilot</h2>
+          <div id="live-status-sub" style="color:var(--muted);font-size:13.5px;">Speak naturally — replies right when you finish! Interrupt anytime.</div>
+        </div>
+        <div class="live-meter-bar"><div id="live-meter-fill" class="live-meter-fill"></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <button class="send-btn" id="btn-live-toggle" style="padding:11px 22px;font-size:14px;">🎙️ Start Live Talk</button>
+          <button class="icon-btn" id="btn-live-send-now" title="Force send what you just spoke immediately">⚡ Send Spoken Turn Now</button>
+        </div>
+        <div class="composer-row" style="width:min(760px,94%);">
+          <input id="live-text-input" class="input-field" placeholder="Or type here during Live Talk and press Enter..." />
+          <button class="send-btn" id="btn-live-text-send">Send</button>
+        </div>
+        <div id="live-transcript-box" class="live-transcript-box">
+          <div style="color:var(--muted);">Live captions will appear here...</div>
+        </div>
+        <div id="live-artifacts" style="width:min(860px,95%);text-align:left;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4B: CLINICAL CASE SIMULATOR -->
+    <section id="tab-cases" class="tab-panel">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="margin:0;">🩺 Interactive Clinical Case & Viva Simulator</h2>
+          <button class="send-btn" id="btn-new-case">🎲 Load New Case</button>
+        </div>
+      </div>
+      <div id="case-container"></div>
+    </section>
+
+    <!-- TAB 5: BOOKS, TEXTBOOK FINDER & IMPORTANT QUESTIONS -->
+    <section id="tab-book" class="tab-panel">
+      <div class="panel-card">
+        <h2>📚 Medical Textbook Finder, Book Summarizer & ⭐ Important Questions</h2>
+        <div class="composer-row" style="margin-bottom:12px;">
+          <input id="book-search-input" class="input-field" placeholder="Search any BDS / BPT / MBBS book (e.g., BD Chaurasia, Guyton, Wheeler, Magee, Robbins)..." />
+          <button class="send-btn" id="btn-book-search">📖 Find Book</button>
+        </div>
+        <div class="form-grid">
+          <input id="imp-topic" class="input-field" placeholder="Subject / Chapter for Imp Qs (e.g., Local Anesthesia, Shoulder Joint)" />
+          <input id="book-file" type="file" multiple accept=".pdf,.txt,.md,image/*,audio/*" class="input-field" />
+        </div>
+        <textarea id="book-notes" class="input-field" rows="3" placeholder="Paste textbook notes or book name to summarize..."></textarea>
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <button class="nf-btn-play" id="btn-summarize-book">📚 Summarize & Flashcards</button>
+          <button class="send-btn" id="btn-gen-imp">⭐ Extract Important Questions</button>
+        </div>
+      </div>
+      <div id="book-results"></div>
+    </section>
+
+    <!-- TAB 6: VISUAL LAB & FAST WEB/PUBMED SEARCH -->
+    <section id="tab-visual" class="tab-panel">
+      <div class="panel-card">
+        <h2>🎨 Visual Structure Lab & 🔍 Parallel Web/PubMed Search</h2>
+        <div class="form-grid">
+          <input id="vis-topic" class="input-field" placeholder="Concept / Structure / Search Query (e.g., Circle of Willis, Mandibular Molar)" />
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+            <input type="checkbox" id="vis-gen-img" /> Also Generate AI Image (Nano Banana 2.1)
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="nf-btn-play" id="btn-gen-visual">🎨 Create Visual Diagram (Fast)</button>
+          <button class="send-btn" id="btn-web-search">🔍 Fast Parallel Web + PubMed Search</button>
+        </div>
+      </div>
+      <div id="visual-results"></div>
+    </section>
+  </main>
+
+  <!-- Browser Pet Overlay -->
+  <div id="browser-pet-overlay" style="display:none;position:fixed;right:22px;bottom:22px;z-index:200;flex-direction:column;align-items:center;gap:6px;">
+    <div id="browser-pet-bubble" style="background:rgba(15,23,42,0.95);color:#fff;border:1.5px solid #e50914;border-radius:12px;padding:6px 10px;font-size:12px;max-width:220px;text-align:center;">ஹாய்! நான் STEM+ 🩺</div>
+    <button id="browser-pet-btn" style="width:70px;height:70px;border-radius:50%;border:2px solid #e50914;background:linear-gradient(135deg,#e50914,#0d9488);color:#fff;font-size:32px;cursor:pointer;">🩺</button>
+  </div>
+
+  <!-- Profile Personalization Modal -->
+  <div id="profile-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">👤 Student Profile & Personalization</h2>
+      <label>Your Name</label>
+      <input id="prof-name" class="input-field" placeholder="e.g., Ragul" />
+      <label>Primary Course</label>
+      <select id="prof-course" class="input-field">
+        <option value="ALL">ALL (BDS + BPT + MBBS)</option>
+        <option value="BDS">BDS (Dental Surgery)</option>
+        <option value="BPT">BPT (Physiotherapy)</option>
+        <option value="MBBS">MBBS (Medicine & Surgery)</option>
+      </select>
+      <label>Year / Level</label>
+      <select id="prof-year" class="input-field">
+        <option value="1st Year">1st Year</option>
+        <option value="2nd Year">2nd Year</option>
+        <option value="3rd Year">3rd Year</option>
+        <option value="Final Year">Final Year</option>
+        <option value="Intern / PG Prep">Intern / PG Prep</option>
+      </select>
+      <label>Focus Subjects (comma separated)</label>
+      <input id="prof-focus" class="input-field" placeholder="Anatomy, Dental Materials, Pharmacology" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="top-btn" onclick="document.getElementById('profile-modal').classList.remove('open')">Cancel</button>
+        <button class="send-btn" id="btn-save-profile">Save Profile ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 style="margin-top:0;">⚙️ STEM+ Settings</h2>
+      <label>Gemini API Key (saved locally in .env)</label>
+      <input id="set-api-key" type="password" class="input-field" placeholder="AIza... (leave blank to keep existing)" />
+      <label>Fast AI Model</label>
+      <select id="set-model" class="input-field">
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest Default)</option>
+        <option value="gemini-4-carbon">gemini-4-carbon (Latest Frontier)</option>
+        <option value="gemini-4-neon">gemini-4-neon (Frontier Intelligence)</option>
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen (Balanced)</option>
+      </select>
+      <label>STEM Female Voice</label>
+      <select id="set-voice" class="input-field"></select>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+        <input type="checkbox" id="set-autospeak" checked /> Start speaking automatically when typed answer arrives
+      </label>
+      <label style="margin-top:12px;">Google OAuth Client ID (for Google Sign-In)</label>
+      <input id="set-google-cid" class="input-field" placeholder="xxxx.apps.googleusercontent.com (optional)" />
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+        <input type="checkbox" id="set-auth-lock" checked /> Require Login / OTP before using STEM+
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+        <button class="top-btn" id="btn-close-settings">Cancel</button>
+        <button class="send-btn" id="btn-save-settings">Save Settings ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security & Privacy Shield Modal -->
+  <div id="security-modal" class="modal-backdrop">
+    <div class="modal-box" style="width:min(580px,94vw);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">🛡️ STEM+ Security &amp; Privacy Vault</h2>
+        <span id="sec-modal-score" class="device-pill">Score: --/100</span>
+      </div>
+      <div class="sec-meter"><div id="sec-meter-fill" class="sec-meter-fill"></div></div>
+      <div id="sec-checks-list" class="sec-checks-list"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(56,189,248,0.2);">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+          <input type="checkbox" id="chk-privacy-blur" /> 🕶️ Privacy Screen (Auto-blur notes when switching tabs)
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+          <input type="checkbox" id="chk-anti-copy" checked /> 🚫 Anti-Copy &amp; Right-Click / View-Source Deterrence
+        </label>
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;margin-top:8px;">
+        ℹ️ All passwords use salted <code>scrypt</code> hashes, sessions use <code>HMAC-SHA256</code> HttpOnly cookies, and API keys stay strictly inside backend <code>.env</code>.
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap;">
+        <button class="top-btn red-cta" id="btn-auth-logout">🚪 Logout &amp; Lock App</button>
+        <button class="send-btn" onclick="document.getElementById('security-modal').classList.remove('open')">Done ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Secure Login Gate (Gmail+Password, Phone+OTP, Google Sign-In) -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <div class="avatar-pill" style="width:42px;height:42px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2" fill="#e50914" stroke="#0f172a"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="margin:0;font-size:21px;">🔐 STEM+ Secure Medical Login</h2>
+          <div style="font-size:12px;color:#2dd4bf;">Protected by Scrypt Auth, OTP Verification &amp; Rate-Limit Guard</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="nav-btn active" data-auth-tab="email">📧 Gmail &amp; Password</button>
+        <button class="nav-btn" data-auth-tab="phone">📱 Phone + OTP</button>
+        <button class="nav-btn" data-auth-tab="google">🔵 Google Sign-In</button>
+      </div>
+
+      <div id="auth-error" class="auth-error" style="display:none;"></div>
+
+      <!-- Tab 1: Gmail & Password -->
+      <div id="auth-pane-email" class="auth-pane">
+        <label>Full Name (Register-க்கு மட்டும்)</label>
+        <input id="auth-name" class="input-field" placeholder="e.g., Dr. Ragul" />
+        <label>Gmail / Email Address</label>
+        <input id="auth-email" type="email" class="input-field" placeholder="name@gmail.com" autocomplete="email" />
+        <label>Password (min 8 chars + letter &amp; number)</label>
+        <div style="display:flex;gap:6px;">
+          <input id="auth-password" type="password" class="input-field" placeholder="Enter secure password" autocomplete="current-password" />
+          <button type="button" class="icon-btn" id="btn-toggle-pw" title="Show/Hide Password">👁️</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          <button class="send-btn" id="btn-auth-login" style="flex:1;">🔓 Sign In (Login)</button>
+          <button class="nf-btn-play" id="btn-auth-register" style="flex:1;padding:10px;">✨ Create Account</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Phone + Real Mobile SMS OTP -->
+      <div id="auth-pane-phone" class="auth-pane" style="display:none;">
+        <label>Mobile Number (10 digits or +91...)</label>
+        <div style="display:flex;gap:8px;">
+          <input id="auth-phone" type="tel" class="input-field" placeholder="9876543210" />
+          <button class="send-btn" id="btn-auth-send-otp" style="white-space:nowrap;">📩 Send SMS OTP</button>
+        </div>
+        <div id="auth-otp-hint" class="auth-hint" style="display:none;"></div>
+        <label>Enter 6-Digit OTP received on your phone</label>
+        <input id="auth-otp" type="text" maxlength="6" class="input-field" placeholder="6-digit OTP" />
+        <div id="firebase-recaptcha-box" style="margin-top:8px;"></div>
+        <button class="send-btn" id="btn-auth-verify-otp" style="width:100%;margin-top:12px;">✅ Verify OTP &amp; Login</button>
+        <details style="margin-top:12px;font-size:12px;color:#cbd5e1;">
+          <summary style="cursor:pointer;color:#2dd4bf;font-weight:700;">⚙️ Real SMS OTP Setup (Fast2SMS / Twilio)</summary>
+          <label>Fast2SMS API Key (India +91 SMS)</label>
+          <input id="auth-fast2sms-key" type="password" class="input-field" placeholder="Paste Fast2SMS API key" />
+          <label>OR Twilio (SID / Auth Token / From Number)</label>
+          <input id="auth-tw-sid" class="input-field" placeholder="AC... (Twilio SID)" style="margin-bottom:4px;" />
+          <input id="auth-tw-tok" type="password" class="input-field" placeholder="Twilio Auth Token" style="margin-bottom:4px;" />
+          <input id="auth-tw-from" class="input-field" placeholder="+1..." />
+          <button class="nf-btn-play" id="btn-save-sms-cfg" style="width:100%;margin-top:8px;padding:8px;">Save SMS Provider ✅</button>
+        </details>
+      </div>
+
+      <!-- Tab 3: Google Sign-In (Official Google Account Popup via OAuth / Firebase) -->
+      <div id="auth-pane-google" class="auth-pane" style="display:none;">
+        <p style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">
+          உங்கள் சொந்த Google Account &amp; Password-ஐ Google-இன் அதிகாரப்பூர்வ Sign-In பாப்-அப்பில் இணைக்கவும் (Firebase Auth அல்லது Google OAuth வழியே Google கணக்கே உங்களைப் பாதுகாப்பாக verify செய்யும்):
+        </p>
+        <button class="nf-btn-play" id="btn-firebase-google" style="display:none;width:100%;padding:11px;margin:8px 0;font-size:14px;">🔵 Sign in with Google (Firebase Popup)</button>
+        <div id="google-signin-container" style="display:flex;justify-content:center;margin:10px 0;"></div>
+        <details open style="margin-top:8px;font-size:12px;color:#cbd5e1;">
+          <summary style="cursor:pointer;color:#2dd4bf;font-weight:700;">🔥 Connect Firebase Web Config (Google + Real Phone SMS OTP)</summary>
+          <label>Firebase apiKey / authDomain / projectId</label>
+          <input id="auth-fb-apikey" class="input-field" placeholder="AIza... (Firebase apiKey)" style="margin-bottom:4px;" />
+          <input id="auth-fb-domain" class="input-field" placeholder="my-app.firebaseapp.com" style="margin-bottom:4px;" />
+          <input id="auth-fb-proj" class="input-field" placeholder="my-project-id" />
+          <button class="send-btn" id="btn-save-fb-cfg" style="width:100%;margin-top:8px;">Connect Firebase Auth 🔥</button>
+          <label style="margin-top:10px;">OR Google OAuth Web Client ID (.apps.googleusercontent.com)</label>
+          <div style="display:flex;gap:8px;">
+            <input id="auth-google-cid" class="input-field" placeholder="xxxx.apps.googleusercontent.com" />
+            <button class="send-btn" id="btn-save-google-cid" style="white-space:nowrap;">Connect</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <audio id="stem-audio-player" style="display:none;"></audio>
+  <script src="/static/live-audio.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

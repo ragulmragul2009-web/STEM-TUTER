@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="gbds" cx="75%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#1e1b4b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#09090b"/>
+  <rect width="1600" height="900" fill="url(#gbds)"/>
+  <!-- Stylized Molar Silhouette -->
+  <path d="M1080 210 C1020 210 990 270 1005 340 C1018 400 1045 450 1045 545 C1045 605 1085 620 1105 565 L1145 445 L1185 565 C1205 620 1245 605 1245 545 C1245 450 1272 400 1285 340 C1300 270 1270 210 1210 210 C1175 210 1160 232 1145 232 C1130 232 1115 210 1080 210 Z"
+        fill="rgba(56,189,248,0.12)" stroke="rgba(125,211,252,0.5)" stroke-width="4"/>
+  <circle cx="1145" cy="375" r="240" fill="none" stroke="rgba(229,9,20,0.22)" stroke-width="2" stroke-dasharray="14 10"/>
+</svg>

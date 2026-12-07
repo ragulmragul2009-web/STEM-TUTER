@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "tts_model": "gemini-3.8-flash-tts",
+  "image_model": "gemini-nano-banana-2.1",
+  "voice": "ta-IN-PallaviNeural",
+  "tts_provider": "auto",
+  "default_course": "ALL",
+  "default_language": "Tanglish",
+  "emotional_style": "balanced",
+  "auto_speak": true,
+  "wake_word_enabled": true,
+  "auth_lock_enabled": true,
+  "allow_open_signup": false,
+  "privacy_blur_enabled": false,
+  "port": 8765
+}

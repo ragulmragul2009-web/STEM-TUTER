@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g1" cx="76%" cy="24%" r="68%">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0.52"/>
+      <stop offset="35%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+      <stop offset="72%" stop-color="#0d9488" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#04131f" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="18%" cy="76%" r="54%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#04131f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ecg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#fb7185" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#2dd4bf" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M 52 0 L 0 0 0 52" fill="none" stroke="rgba(45,212,191,0.07)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#04131f"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect width="1920" height="1080" fill="url(#g1)"/>
+  <rect width="1920" height="1080" fill="url(#g2)"/>
+  <!-- Continuous Biomedical ECG Trace -->
+  <path d="M0 610 L320 610 L380 610 L420 505 L465 735 L515 340 L565 720 L610 610 L910 610 L965 530 L1015 705 L1065 305 L1115 705 L1160 610 L1460 610 L1505 545 L1545 675 L1585 415 L1625 660 L1665 610 L1920 610"
+        fill="none" stroke="url(#ecg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- DNA Double Helix Wave -->
+  <path d="M90 190 Q240 90 390 190 T690 190 T990 190" fill="none" stroke="rgba(45,212,191,0.28)" stroke-width="2.5"/>
+  <path d="M90 190 Q240 290 390 190 T690 190 T990 190" fill="none" stroke="rgba(56,189,248,0.26)" stroke-width="2.5"/>
+  <!-- Diagnostic HUD Rings -->
+  <circle cx="1440" cy="340" r="260" fill="none" stroke="rgba(45,212,191,0.26)" stroke-width="2.5" stroke-dasharray="14 10"/>
+  <circle cx="1440" cy="340" r="185" fill="none" stroke="rgba(229,9,20,0.34)" stroke-width="2.5"/>
+  <circle cx="1440" cy="340" r="110" fill="rgba(14,165,233,0.12)" stroke="rgba(167,139,250,0.42)" stroke-width="2"/>
+  <path d="M1440 295 V385 M1395 340 H1485" stroke="rgba(45,212,191,0.36)" stroke-width="7" stroke-linecap="round"/>
+</svg>

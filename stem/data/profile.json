@@ -1,0 +1,15 @@
+{
+  "name": "Doctor",
+  "course": "ALL",
+  "year": "2nd Year",
+  "goal": "University & PG Mastery",
+  "focus_subjects": [
+    "Anatomy",
+    "Physiology",
+    "Pharmacology"
+  ],
+  "mcq_answered": 8,
+  "mcq_correct": 3,
+  "streak": 1,
+  "recent_topics": []
+}

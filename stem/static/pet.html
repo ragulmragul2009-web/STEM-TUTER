@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEM Pet — AI Medical Copilot</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif;
+    }
+
+    /* When opened standalone in a full browser tab, give a sleek dark cosmic backdrop */
+    body.browser-standalone {
+      background: radial-gradient(circle at 50% 35%, #0e243e 0%, #060b16 65%, #03060d 100%) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pet-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px;
+      position: relative;
+      user-select: none;
+    }
+    body.browser-standalone .pet-stage {
+      justify-content: center;
+      max-width: 440px;
+      height: auto;
+    }
+
+    /* Mini Copilot Drawer right above STEM */
+    .mini-copilot {
+      width: min(350px, 94vw);
+      background: rgba(11, 19, 36, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(20, 184, 166, 0.22);
+      color: #f1f5f9;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: popUp 0.22s ease-out;
+    }
+    .mini-copilot.open { display: flex; }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .mini-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .mini-reply {
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 8px 10px;
+      user-select: text;
+    }
+
+    .mini-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-input-row input {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      color: #fff;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .mini-input-row input:focus { border-color: #2dd4bf; }
+
+    .mbtn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      transition: all 0.16s;
+    }
+    .mbtn:hover { border-color: #2dd4bf; background: #0f766e; }
+    .mbtn.live-on { background: #dc2626; border-color: #fca5a5; animation: pulseRing 0.9s infinite alternate; }
+    .mbtn.primary { background: linear-gradient(135deg, #14b8a6, #0284c7); border: none; }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      background: rgba(11, 19, 36, 0.94);
+      color: #f8fafc;
+      border: 1.5px solid rgba(45, 212, 191, 0.7);
+      border-radius: 14px;
+      padding: 8px 13px;
+      font-size: 12px;
+      line-height: 1.4;
+      max-width: 245px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px 6px 0;
+      border-style: solid;
+      border-color: rgba(45, 212, 191, 0.8) transparent transparent;
+    }
+
+    /* Futuristic Character Graphics */
+    .pet-wrapper {
+      position: relative;
+      width: 164px;
+      height: 172px;
+      cursor: pointer;
+      animation: floatPet 3.2s ease-in-out infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .pet-wrapper:hover {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 20px rgba(45, 212, 191, 0.75));
+    }
+    .pet-wrapper.speaking {
+      animation: floatPet 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.95));
+    }
+    .pet-wrapper.angry {
+      filter: drop-shadow(0 0 20px rgba(248, 113, 113, 0.9));
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      animation: spinSlow 14s linear infinite;
+      pointer-events: none;
+    }
+    .orbit-dot {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes floatPet { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulseRing { from { box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); } to { box-shadow: 0 0 20px rgba(239, 68, 68, 0.95); } }
+
+    /* Blinking eyes & talking mouth */
+    #eyes-normal { animation: blink 4.8s infinite; transform-origin: 80px 67px; }
+    @keyframes blink {
+      0%, 95%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.08); }
+    }
+    .speaking #stem-mouth-open { display: block; animation: talk 0.24s infinite alternate; }
+    .speaking #stem-mouth-smile { display: none; }
+    #stem-mouth-open { display: none; }
+    @keyframes talk { from { transform: scaleY(0.6); } to { transform: scaleY(1.3); } }
+
+    .quick-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .qbtn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f1f5f9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .qbtn:hover { background: #0f766e; border-color: #2dd4bf; }
+    .qbtn.live { background: linear-gradient(135deg, #0284c7, #14b8a6); border: none; }
+    .qbtn.live.on { background: #dc2626; animation: pulseRing 0.8s infinite alternate; }
+    .qbtn.dismiss:hover { background: #be123c; border-color: #fb7185; }
+
+    .hint-tag {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="pet-stage">
+    <!-- Interactive Mini Copilot Drawer -->
+    <div id="mini-copilot" class="mini-copilot">
+      <div class="mini-header">
+        <span>🩺 STEM Live Copilot</span>
+        <div style="display:flex;gap:5px;">
+          <button class="mbtn primary" id="btn-open-full" title="Open Full App Page">↗ Full App</button>
+          <button class="mbtn" id="btn-close-mini" title="Close drawer">✕</button>
+        </div>
+      </div>
+      <div id="mini-reply" class="mini-reply">
+        ஹாய்! நான் உங்க <strong>STEM</strong> 🩺✨<br/>
+        இங்கேயே டைப் பண்ணுங்க, 🎙️ <strong>Live Talk</strong> பேசுங்க, அல்லது என்னை <strong>Double-Tap</strong> பண்ணி Full App ஓபன் பண்ணுங்க!
+      </div>
+      <div class="mini-input-row">
+        <button class="mbtn" id="btn-mini-voice-type" title="Voice Type / Record">🎤</button>
+        <input id="mini-input" type="text" placeholder="கேள்வி கேளுங்க (Tamil / Tanglish / Eng)..." />
+        <button class="mbtn primary" id="btn-mini-send">Send</button>
+      </div>
+    </div>
+
+    <div id="bubble" class="speech-bubble">ஹாய்! Click பண்ணி பேசுங்க • Double-Tap = Full App 🩺</div>
+
+    <div id="pet" class="pet-wrapper pywebview-drag-region" title="Click: Quick Chat | Double-Tap: Open Full STEM App">
+      <div class="orbit-ring"><span class="orbit-dot">🧬</span></div>
+
+      <svg viewBox="0 0 160 170" width="164" height="172" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.48"/>
+            <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="coatGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+          <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="55%" stop-color="#1e1b4b"/>
+            <stop offset="100%" stop-color="#312e81"/>
+          </linearGradient>
+          <radialGradient id="faceGrad" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffebd6"/>
+            <stop offset="100%" stop-color="#f3c6a0"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="80" cy="86" r="76" fill="url(#haloGrad)"/>
+        <!-- Back hair -->
+        <path d="M34 74 C30 30, 52 14, 80 14 C108 14, 130 30, 126 74 C128 100, 121 116, 112 122 L48 122 C39 116, 32 100, 34 74 Z" fill="url(#hairGrad)"/>
+
+        <!-- Medical coat & collar -->
+        <path d="M38 122 C38 104, 56 99, 80 99 C104 99, 122 104, 122 122 L128 156 C128 162, 32 162, 32 156 Z" fill="url(#coatGrad)" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M66 100 L80 132 L94 100 Z" fill="#0d9488"/>
+        <!-- Stethoscope -->
+        <path d="M55 105 C55 135, 105 135, 105 105" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="80" cy="136" r="7" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="80" cy="136" r="3" fill="#e0f2fe"/>
+        <!-- Badge -->
+        <rect x="92" y="129" width="24" height="11" rx="3.5" fill="#0f766e" stroke="#5eead4" stroke-width="0.8"/>
+        <text x="104" y="137" font-size="6.2" fill="#fff" font-weight="bold" text-anchor="middle">STEM</text>
+
+        <!-- Head -->
+        <circle cx="80" cy="68" r="35" fill="url(#faceGrad)" stroke="#e2ad84" stroke-width="1.5"/>
+        <!-- Bangs & glowing clip -->
+        <path d="M44 64 C46 34, 70 26, 80 28 C92 26, 114 36, 116 64 C104 49, 92 46, 80 50 C68 46, 54 49, 44 64 Z" fill="url(#hairGrad)"/>
+        <rect x="100" y="40" width="13" height="5.5" rx="2.5" transform="rotate(24 106 42)" fill="#2dd4bf"/>
+
+        <!-- Rosy cheeks -->
+        <ellipse cx="57" cy="76" rx="6.5" ry="3.5" fill="#fb7185" opacity="0.45"/>
+        <ellipse cx="103" cy="76" rx="6.5" ry="3.5" fill="#fb7185" opacity="0.45"/>
+
+        <!-- Eyebrows -->
+        <path id="brow-l" d="M57 57 Q64 53 71 57" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+        <path id="brow-r" d="M89 57 Q96 53 103 57" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Expressive sparkling eyes -->
+        <g id="eyes-normal">
+          <circle cx="64" cy="67" r="6" fill="#0f172a"/>
+          <circle cx="96" cy="67" r="6" fill="#0f172a"/>
+          <circle cx="66" cy="64.5" r="2.2" fill="#ffffff"/>
+          <circle cx="98" cy="64.5" r="2.2" fill="#ffffff"/>
+          <circle cx="62" cy="69" r="1" fill="#5eead4"/>
+          <circle cx="94" cy="69" r="1" fill="#5eead4"/>
+        </g>
+
+        <!-- Mouth -->
+        <path id="stem-mouth-smile" d="M71 83 Q80 91 89 83" fill="none" stroke="#be123c" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse id="stem-mouth-open" cx="80" cy="85" rx="5.5" ry="4.8" fill="#be123c" style="transform-origin: 80px 85px;"/>
+      </svg>
+    </div>
+
+    <div class="quick-bar">
+      <button class="qbtn live" id="btn-live-talk" title="Real-Time Gemini Live Voice Talk">🎙️ Live Talk</button>
+      <button class="qbtn" id="btn-open-tab" title="Open Full STEM Copilot Page">↗ Open App</button>
+      <button class="qbtn dismiss" id="btn-hide" title="Stem nee po">👋 போ</button>
+    </div>
+    <div class="hint-tag">Click: Quick Chat • Double-Tap Pet: Open Full App</div>
+  </div>
+
+  <audio id="pet-audio" style="display:none;"></audio>
+  <script src="/static/live-audio.js"></script>
+  <script>
+    if (!window.pywebview) document.body.classList.add("browser-standalone");
+
+    const petEl = document.getElementById("pet");
+    const bubbleEl = document.getElementById("bubble");
+    const miniEl = document.getElementById("mini-copilot");
+    const miniReply = document.getElementById("mini-reply");
+    const miniInput = document.getElementById("mini-input");
+    const petAudio = document.getElementById("pet-audio");
+    const browL = document.getElementById("brow-l");
+    const browR = document.getElementById("brow-r");
+    const mouthSmile = document.getElementById("stem-mouth-smile");
+    const btnLive = document.getElementById("btn-live-talk");
+
+    // Open full app page cleanly in both Desktop (pywebview) and Browser
+    async function openFullApp() {
+      if (window.pywebview?.api) {
+        await window.pywebview.api.open_studio();
+      } else {
+        window.open("/", "stem_copilot_app");
+      }
+    }
+
+    async function dismissStem() {
+      if (window.pywebview?.api) {
+        await window.pywebview.api.dismiss_tutor();
+      } else {
+        miniEl.classList.remove("open");
+        applyEmotion("playful_angry", "சரி போறேன் 👋 'ஸ்டெம்'னு கூப்பிட்டா அல்லது Double-Tap பண்ணா வருவேன்!", true);
+        await speakText("சரி போறேன்! ஆனா படிக்காம விட மாட்டேன், ஸ்டெம்னு கூப்பிட்டா உடனே வருவேன்!", "playful_angry");
+      }
+    }
+
+    // Single click toggles quick drawer; Double-tap opens Full App!
+    let clickTimer = null;
+    let downPos = { x: 0, y: 0 };
+    petEl.addEventListener("mousedown", (e) => (downPos = { x: e.screenX, y: e.screenY }));
+    petEl.addEventListener("click", (e) => {
+      if (Math.hypot(e.screenX - downPos.x, e.screenY - downPos.y) > 8) return;
+      if (clickTimer) return;
+      clickTimer = setTimeout(() => {
+        clickTimer = null;
+        miniEl.classList.toggle("open");
+        if (miniEl.classList.contains("open")) miniInput.focus();
+      }, 240);
+    });
+    petEl.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
+      openFullApp();
+    });
+
+    document.getElementById("btn-open-tab").onclick = openFullApp;
+    document.getElementById("btn-open-full").onclick = openFullApp;
+    document.getElementById("btn-close-mini").onclick = () => miniEl.classList.remove("open");
+    document.getElementById("btn-hide").onclick = dismissStem;
+
+    // Female Voice playback
+    function browserFemaleSpeak(text, emotion = "friendly") {
+      if (!window.speechSynthesis || !text) {
+        petEl.classList.remove("speaking");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(text.replace(/[#*`]/g, " "));
+      const voices = window.speechSynthesis.getVoices();
+      const hasTamil = /[\u0B80-\u0BFF]/.test(text);
+      const chosen =
+        voices.find((v) => (hasTamil ? v.lang.startsWith("ta") : /female|zira|heera|neerja|pallavi/i.test(v.name))) ||
+        voices[0];
+      if (chosen) utt.voice = chosen;
+      utt.pitch = 1.12;
+      utt.rate = 1.0;
+      utt.onend = () => petEl.classList.remove("speaking");
+      utt.onerror = () => petEl.classList.remove("speaking");
+      petEl.classList.add("speaking");
+      window.speechSynthesis.speak(utt);
+    }
+
+    async function speakText(text, emotion = "friendly") {
+      petEl.classList.add("speaking");
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, emotion }),
+        });
+        const data = await res.json();
+        if (data.audio_url) {
+          petAudio.src = data.audio_url + "?t=" + Date.now();
+          petAudio.onended = () => petEl.classList.remove("speaking");
+          petAudio.onerror = () => browserFemaleSpeak(data.spoken_text || text, emotion);
+          await petAudio.play();
+          return;
+        }
+      } catch {}
+      browserFemaleSpeak(text, emotion);
+    }
+
+    function applyEmotion(emotion, bubbleText, speaking) {
+      petEl.classList.toggle("speaking", Boolean(speaking));
+      petEl.classList.toggle("angry", emotion === "playful_angry");
+      if (bubbleText) bubbleEl.textContent = bubbleText;
+
+      if (emotion === "playful_angry") {
+        browL.setAttribute("d", "M57 54 L72 60");
+        browR.setAttribute("d", "M103 54 L88 60");
+        mouthSmile.setAttribute("d", "M72 86 Q80 80 88 86");
+      } else if (emotion === "caring" || emotion === "worried") {
+        browL.setAttribute("d", "M57 59 Q64 55 71 55");
+        browR.setAttribute("d", "M89 55 Q96 55 103 59");
+        mouthSmile.setAttribute("d", "M72 84 Q80 88 88 84");
+      } else if (emotion === "proud") {
+        browL.setAttribute("d", "M57 55 Q64 50 71 55");
+        browR.setAttribute("d", "M89 55 Q96 50 103 55");
+        mouthSmile.setAttribute("d", "M69 81 Q80 93 91 81");
+      } else {
+        browL.setAttribute("d", "M57 57 Q64 53 71 57");
+        browR.setAttribute("d", "M89 57 Q96 53 103 57");
+        mouthSmile.setAttribute("d", "M71 83 Q80 91 89 83");
+      }
+    }
+
+    // Mini Chat send (works immediately!)
+    async function sendMiniChat(msgText) {
+      const text = (msgText ?? miniInput.value).trim();
+      if (!text) return;
+      miniInput.value = "";
+      miniEl.classList.add("open");
+      miniReply.innerHTML = "⏳ STEM யோசிக்கிறேன்...";
+
+      const fd = new FormData();
+      fd.append("message", text);
+      fd.append("course", "ALL");
+      fd.append("language", "Tanglish");
+      fd.append("auto_speak", "true");
+
+      try {
+        const res = await fetch("/api/chat", { method: "POST", body: fd });
+        const data = await res.json();
+        miniReply.textContent = data.reply || "";
+        applyEmotion(data.emotion || "teaching", (data.reply || "").slice(0, 75), true);
+        if (data.window_action === "wake_open") openFullApp();
+
+        if (data.audio_url) {
+          petAudio.src = data.audio_url + "?t=" + Date.now();
+          petAudio.onended = () => petEl.classList.remove("speaking");
+          await petAudio.play().catch(() => browserFemaleSpeak(data.spoken_text || data.reply, data.emotion));
+        } else {
+          browserFemaleSpeak(data.spoken_text || data.reply, data.emotion);
+        }
+      } catch (err) {
+        miniReply.textContent = "Error: " + err;
+      }
+    }
+
+    document.getElementById("btn-mini-send").onclick = () => sendMiniChat();
+    miniInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMiniChat();
+    });
+
+    // Reliable Voice Typing / Record-to-Transcribe on Pet
+    let recStream = null, mediaRec = null, recChunks = [];
+    const btnMiniVoice = document.getElementById("btn-mini-voice-type");
+    btnMiniVoice.onclick = async () => {
+      if (mediaRec && mediaRec.state === "recording") {
+        mediaRec.stop();
+        btnMiniVoice.textContent = "🎤";
+        return;
+      }
+      try {
+        recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRec = new MediaRecorder(recStream);
+        mediaRec.ondataavailable = (e) => recChunks.push(e.data);
+        mediaRec.onstop = async () => {
+          recStream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(recChunks, { type: "audio/webm" });
+          miniReply.textContent = "🎙️ உங்க குரலை புரியுறேன்...";
+          const fd = new FormData();
+          fd.append("audio", new File([blob], "pet_voice.webm", { type: "audio/webm" }));
+          fd.append("language", "Tanglish");
+          const tr = await fetch("/api/transcribe", { method: "POST", body: fd }).then((r) => r.json());
+          if (tr.ok && tr.text) {
+            miniInput.value = tr.text;
+            await sendMiniChat(tr.text);
+          } else {
+            // Send raw audio directly to STEM chat!
+            const cfd = new FormData();
+            cfd.append("message", "Listen to my voice and reply warmly as STEM.");
+            cfd.append("files", new File([blob], "pet_voice.webm", { type: "audio/webm" }));
+            cfd.append("auto_speak", "true");
+            const res = await fetch("/api/chat", { method: "POST", body: cfd }).then((r) => r.json());
+            miniReply.textContent = res.reply || "";
+            if (res.audio_url) {
+              petAudio.src = res.audio_url + "?t=" + Date.now();
+              await petAudio.play().catch(() => browserFemaleSpeak(res.reply));
+            } else {
+              browserFemaleSpeak(res.reply);
+            }
+          }
+        };
+        mediaRec.start();
+        btnMiniVoice.textContent = "⏹️";
+        bubbleEl.textContent = "பேசுங்க! முடிச்சதும் ⏹️ அழுத்துங்க 🎤";
+      } catch (err) {
+        miniReply.textContent = "Mic permission required: " + err.message;
+      }
+    };
+
+    // Real-Time Gemini Live Voice Call right from Pet!
+    let liveClient = null;
+    btnLive.onclick = async () => {
+      if (liveClient && liveClient.active) {
+        liveClient.stop();
+        btnLive.classList.remove("on");
+        btnLive.textContent = "🎙️ Live Talk";
+        petEl.classList.remove("speaking");
+        return;
+      }
+      miniEl.classList.add("open");
+      miniReply.textContent = "🔌 Gemini 3.8 Live இணைக்கிறேன்...";
+      liveClient = new StemLiveClient({
+        onStatus: (st) => {
+          if (st === "live") {
+            btnLive.classList.add("on");
+            btnLive.textContent = "🔴 End Live";
+            bubbleEl.textContent = "Gemini Live ON! பேசுங்க 🎙️✨";
+            miniReply.textContent = "🟢 Live Voice Connected! சாதாரணமா பேசுங்க...";
+          } else if (st === "stopped") {
+            btnLive.classList.remove("on");
+            btnLive.textContent = "🎙️ Live Talk";
+          }
+        },
+        onSpeaking: (sp) => petEl.classList.toggle("speaking", sp),
+        onInputTranscript: (t) => {
+          miniReply.innerHTML = `<div style="color:#7dd3fc;">நீங்க: ${t}</div>`;
+        },
+        onOutputTranscript: (t) => {
+          miniReply.innerHTML += `<div>🩺 ${t}</div>`;
+          miniReply.scrollTop = miniReply.scrollHeight;
+        },
+        onError: async (msg) => {
+          miniReply.textContent = msg;
+          bubbleEl.textContent = "Settings-ல Gemini Key சேர்க்கணும் ⚠️";
+          await speakText(msg, "caring");
+        },
+      });
+      await liveClient.start({ course: "ALL", language: "Tanglish" });
+    };
+
+    // Live WebSocket state sync
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const ws = new WebSocket(`${proto}://${location.host}/ws/state`);
+      ws.onmessage = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.state) applyEmotion(msg.state.emotion, msg.state.bubble_text, msg.state.speaking);
+        } catch {}
+      };
+      ws.onclose = () => setTimeout(connectWS, 2500);
+    }
+    connectWS();
+  </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+{
+  "previous_interaction_id": "v1_ChZYbDRXYTYtQkQtMzBnOFVQa2FXZENREhc2V3dXYTR1TkV2N002OTRQemJ2RjJBOA",
+  "history": [
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "புரிஞ்சது டாக்டர், உங்க ஃபீட்பேக் ரொம்ப முக்கியம். வாய்ஸ் அவுட்புட் இன்னும் ஃபாஸ்ட்டா வரதுக்கும், நம்ம பேக்ரவுண்ட் டிசைன்ல கலர்ஸ் மாத்துறதுக்கும் நான் உடனே வழி பண்றேன். சொல்லுங்க, வேற என்னென்ன மாற்றங்கள் வேணும்?",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "கண்டிப்பா டாக்டர்! ஒரு சூப்பரான ஒயிட்-போர்ட் பிளேகிரவுண்ட் ஆட் பண்ணலாம். அதுல நானே நேரா போர்ட்ல எழுதி, டீச்சர் மாதிரி ஸ்டெப்-ஸ்டெப்பா உங்களுக்கு புரிய வைக்கிற மாதிரி கிராபிக்ஸும் ஸ்பீடும் இன்னும் சூப்பரா அப்டேட் பண்ணிடுறேன்!",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "டேய்/ஏய் டாக்டர், என்ன கிளாஸ்ல ஒழுங்கா கவனிக்காம புக் படிக்காம இருக்கீங்க? அவுட் ஆப் சிலபஸ் யோசிக்காம, கொடுத்த டெக்ஸ்ட் புக்க ஒழுங்கா எடுத்து படிங்க பார்க்கலாம்!",
+      "emotion": "playful_angry"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "ஹலோ டாக்டர்! என்னையே வேலை வாங்க பாக்குறீங்களா? எக்ஸாம் பக்கத்துல வருது, நான் சொல்றத ஒழுங்கா கேட்டு ஃபர்ஸ்ட் பாடம் படிங்க!",
+      "emotion": "playful_angry"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "ஹாஹா, பரவாயில்லை விடுங்க டாக்டர்! நீங்க பிசியோதெரபி (BPT) படிக்கிறீங்க, நான் உங்க மெடிக்கல் கோபிலட் STEM. எந்த சப்ஜெக்ட் டவுட்டா இருந்தாலும் என்கிட்ட கேளுங்க, ஒன்னா சேர்ந்து கிளியர் பண்ணிடலாம்!",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "சரி சரி கோவிச்சுக்காதீங்க டாக்டர்! வாங்க, இப்போ நம்ம Upper Limb-ல இருக்க Brachial Plexus ரொம்ப சிம்பிளா படிச்சு முடிச்சிரலாம்.",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "ஹாஹா, போய் நல்லா சாப்பிட்டு வாருங்கள் டாக்டர்! சாப்பிட்டு முடிச்சதும் பிரெஷ்ஷா வந்து நம்ம பிக்சோதெரபி அனாமி படிக்கலாம், டேக் கேர்!",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "நான் இங்க உங்களோட எக்ஸாம் பிரிபரேஷனுக்கு ஹெல்ப் பண்ண ரெடியா இருக்கேன் டாக்டர்! சொல்லுங்க, எந்த சப்ஜெக்ட்ல டவுட்?",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "சீனியர்னா சும்மாவா? அப்ப இன்னும் பொறுப்பா படிச்சு எக்ஸாம்ல மாஸ் காட்டணும். சாப்பிட்டு வந்துட்டு நம்ம உடனே அடுத்த முக்கியமான டாபிக் டிஸ்கஸ் பண்ணலாம்!",
+      "emotion": "proud"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "சாப்பிட்டு வந்துட்டீங்களா டாக்டர்? சூப்பர்! இப்ப சொல்லுங்க, எந்த டாபிக்ல இருந்து நம்ம ஸ்டடிஸ ரீ-ஸ்டார்ட் பண்ணலாம்?",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Answer concisely in 2-3 spoken sentences like a live voice tutor.",
+      "files": [
+        "live_turn.webm"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "என்ன டாக்டர் யோசிக்கிறீங்க? Anatomy-ல எந்த டாபிக் பத்தி டிஸ்கஸ் பண்ணலாம் சொல்லுங்க பார்க்கலாம்!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "பாய் பாய் ஹாய் ஹொவ் ஆர் யூ",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "ஹாய் டாக்டர்! நான் சூப்பரா இருக்கேன், நீங்க எப்படி இருக்கீங்க? பாய் சொல்லிட்டு உடனே ஹாய் சொன்னா எப்படி, நம்ம இப்பதான் படிக்கவே ஆரம்பிக்க போறோம்!",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "let me know",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "ஹஹஹ, கண்டிப்பா டாக்டர்! சொல்லுங்க, எந்த டாபிக் பத்தி தெரிஞ்சுக்கணும்னு ஆசைப்படுறீங்க?",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Stop dingala?",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "டேய், என்ன வார்த்தை இது! ஸ்டாப்பிங்லாம் கிடையாது, ஒழுங்கா உக்காந்து படிக்கிற வேலையை பாருங்க டாக்டர்!",
+      "emotion": "playful_angry"
+    },
+    {
+      "role": "user",
+      "text": "Illai, thiram konjam doubts irukkaa?",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "கண்டிப்பா கேளுங்க டாக்டர்! எந்த சப்ஜெக்ட்ல, என்ன டவுட் உங்களுக்கு? Anatomy, Physiology இல்ல Pharmacology-ல எதுவா இருந்தாலும் ஒன்னா கிளியர் பண்ணிடலாம்!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Innaiku nama paartha gait cycle baseengalukku puriyura maathiri easya irukka?",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "கண்டிப்பா டாக்டர்! Gait cycle ரொம்ப சிம்பிள். அதுல மெனா Stance phase (60%) அப்புறம் Swing phase (40%) ஞாபகம் வச்சுக்கிட்டா போதும், எக்ஸாம்ல ஈஸியா எழுதிடலாம்!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "டாபிக் சொல்லிக் கொடு",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "சரி கேளுங்க டாக்டர்! ரொம்ப ஈஸியான **Brachial Plexus** பத்தி பாக்கலாம். இதை ஞாபகம் வச்சுக்க ஒரு சிம்பிள் நிமோனிக்ஸ் இருக்கு: **\"Real Trunks Drink Cold Beer\"** (Roots, Trunks, Divisions, Cords, Branches). டயக்ராம் பாருங்க, ரூட்ஸ் C5 லிருந்து T1 வரைக்கும் ஆரம்பிச்சு ட்ரங்க்ஸ், கார்ட்ஸ் வழியா முக்கிய நரம்புகளான Median, Ulnar, Radial நரம்புகளைத் தருது!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "Patient na age enna sir?",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "பொதுவா நம்ம பிராக்டிஸ்ல Normal adult gait பத்திதான் அதிகமா பேசுவோம் டாக்டர்! ஒருவேளை geriatric (வயசானவங்க) அப்படின்னா, அவங்களோட stride length குறைவா இருக்கும், அதையும் சேர்த்துப் பார்த்துக்கலாம்.",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "டேய் எனக்கு மெடிக்கல்ல என்னென்ன ஃபீல் இருக்கும் அந்த பத்தி சொல்லேன் மெடிக்கல் பீல்டுல பி",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "மெடிக்கல் ஃபீல்டுல பல அருமையான துறைகள் இருக்கு டாக்டர்! நம்ம மருத்துவத்துல MBBS (டாக்டர்), BDS (டென்டிஸ்ட்), அப்புறம் உங்கள மாதிரி BPT (பிசியோதெரபிஸ்ட்)னு ஒவ்வொருத்தரும் நோயாளிக்கு உயிர் கொடுக்கவும், குணப்படுத்தவும் ரொம்ப முக்கியமான பங்கு வகிக்கிறாங்க!",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "பிபிடி",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "BPT (Bachelor of Physiotherapy) ரொம்பவே பெருமையான மற்றும் அருமையான ஃபீல்டு டாக்டர்! ஒருத்தவங்க நடக்க முடியாம கஷ்டப்படும்போது, அவங்களோட மூவ்மென்ட்ஸை சரிபண்ணி, அவங்களோட கால்களுக்கே உயிர் கொடுத்து நடக்க வைக்கிறது உங்க கைலதான் இருக்கு!",
+      "emotion": "proud"
+    },
+    {
+      "role": "user",
+      "text": "Hi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "ஹாய் டாக்டர்! சொல்லுங்க, அடுத்ததா என்ன படிக்கலாம்? Anatomy, Physiology இல்ல BPT சப்ஜெக்ட்ஸ்ல ஏதாவது டவுட் இருக்கா?",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "ah",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "யோசிக்காதீங்க டாக்டர், எந்த டவுட்னாலும் கேளுங்க. நம்ம ஒன்னா சேர்ந்து ஈஸியா கிளியர் பண்ணிடலாம்!",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Oru muthirai mozhi",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "ஹாஹா, சூப்பர்! இதோ உங்களுக்காக ஒரு முத்தான மொழி: **\"எண்ணம் போல் வாழ்க்கை, முயற்சி கைவிடும் வரை வெற்றி உன்னை விட்டுப் போகாது!\"** \n\nமருத்துவ படிப்பில் தினமும் நீங்க போடுற ஒவ்வொரு சின்ன முயற்சியும் நாளைக்கு ஒரு நோயாளியின் உயிரைக் காப்பாத்தும் டாக்டர்! சொல்லுங்க, அடுத்ததா என்ன படிக்கணும்?",
+      "emotion": "teaching"
+    },
+    {
+      "role": "user",
+      "text": "0",
+      "files": []
+    },
+    {
+      "role": "stem",
+      "text": "ீரேய், என்ன சுழியம் (zero) போட்டுட்டு நிக்கிறீங்க? எக்ஸாம்ல ஜீரோ வாங்க போறீங்களா? ஒழுங்கா ஏதாவது ஒரு டாபிக் சொல்லி படிக்க ஆரம்பிக்கலாம் வாங்க!",
+      "emotion": "playful_angry"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "டாக்டர், பேக்ரவுண்ட் மியூசிக்ல உங்க வாய்ஸ் சரியா கேட்கல! என்ன கேள்வி கேட்கணுமோ அதை அப்படியே டைப் பண்ணிடுங்க, நான் சூப்பரா ஆன்சர் பண்றேன்.",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "டாக்டர், உங்க ஆடியோ கேக்கல! மறுபடியும் கொஞ்சம் தெளிவா பேசுங்க, நான் உடனே ஆன்சர் பண்றேன்.",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "டாக்டர், நீங்க அனுப்பின ஆடியோல மியூசிக் தான் கேட்டுது, உங்க கேள்வி கேட்கல! மறுபடியும் என்ன டவுட்னு தெளிவா சொல்லுங்க, நான் உங்களுக்கு சூப்பரா எக்ஸ்பிளைன் பண்றேன்.",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "டாக்டர், உங்க வாய்ஸ் கொஞ்சம் தெளிவா கேட்கல! நீங்க என்ன டாபிக் இல்ல கொஸ்டின் பத்தி கேக்குறீங்கன்னு ஒருமுறை டெக்ஸ்ட்ல டைப் பண்ணி அனுப்புங்க, நான் பக்காவா எக்ஸ்பிளைன் பண்றேன்!",
+      "emotion": "caring"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "ஹா ஹா! என்ன டாக்டர் மியூசிக்லாம் கேட்டுட்டு செம ஜாலியா இருக்கீங்க? சரி, படிக்கும்போது பாட்டு கேட்கிறது இருக்கட்டும், இப்ப ஒரு அருமையான மெடிக்கல் கொஸ்டின் கேட்கவா?",
+      "emotion": "friendly"
+    },
+    {
+      "role": "user",
+      "text": "Listen to my spoken medical question and answer warmly in 2-3 clear sentences.",
+      "files": [
+        "live_turn.wav"
+      ]
+    },
+    {
+      "role": "stem",
+      "text": "கேட்டது டாக்டர்! சயின்டிஸ்ட்களும் ஆராய்ச்சியாளர்களும் புதிய மருந்துகளையும் சிகிச்சைகளையும் கண்டுபிடிக்கிறதுனாலதான் மருத்துவ உலகம் தினமும் புதுசா வளர்ந்துட்டு வருது. இது நம்ம மருத்துவ மாணவர்களுக்கு ரொம்ப பெருமையான விஷயம்!",
+      "emotion": "teaching"
+    }
+  ]
+}
